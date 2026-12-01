@@ -1,47 +1,51 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark scroll-smooth">
+<html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DYNASTY 8 IMMO // Réseau Immobilier Los Santos</title>
-    <meta name="description" content="Dynasty 8 Immo : catalogue des biens à Los Santos, carte interactive, recrutement et collaborations.">
+    <title>Dinasty 8 IMMO — Maison Immobilière &amp; Propriétés d'Exception</title>
+    <meta name="description" content="Dinasty 8 Immo : sélection de résidences d'exception, cartographie interactive des secteurs, achat, location et recrutement.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Dynasty 8 Immo — Réseau Immobilier Los Santos">
-    <meta property="og:description" content="Découvrez les biens disponibles sur la carte, achetez ou louez votre bien et rejoignez l'agence.">
-    <meta name="theme-color" content="#0a0a0a">
-    
+    <meta property="og:title" content="Dinasty 8 Immo — Maison Immobilière &amp; Propriétés d'Exception">
+    <meta property="og:description" content="Explorez les propriétés disponibles sur la carte interactive, affinez votre sélection et prenez rendez-vous avec Dinasty 8 Immo.">
+    <meta name="theme-color" content="#101B2B">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts : Rajdhani (HUD Gaming/Urbain), Space Grotesk (Titres modernes), Plus Jakarta Sans (Lecture) -->
+
+    <!-- Google Fonts : Cormorant Garamond (Éditorial) + Manrope (Interface) + JetBrains Mono (Références) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        obsidian: '#08090C',
-                        surface: '#101318',
-                        surfaceLight: '#171B22',
+                        navy: '#101B2B',
+                        navyLight: '#192942',
+                        champagne: '#C6A66B',
+                        champagneHover: '#B39154',
+                        ivory: '#F8F7F4',
+                        mist: '#EAECEF',
+                        anthracite: '#343A40',
                         d8: {
                             emerald: '#10B981',
                             emeraldDark: '#064E3B',
-                            gold: '#F59E0B',
-                            goldLight: '#FCD34D',
-                            crimson: '#EF4444'
+                            gold: '#C6A66B',
+                            goldLight: '#DEC592',
+                            crimson: '#B91C1C'
                         }
                     },
                     fontFamily: {
-                        hud: ['"Rajdhani"', 'sans-serif'],
-                        display: ['"Space Grotesk"', 'sans-serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        hud: ['"Manrope"', 'sans-serif'],
+                        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Manrope"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     }
                 }
             }
@@ -49,162 +53,155 @@
     </script>
 
     <style>
+        :root {
+            --bg-ivory: #F8F7F4;
+            --ink-navy: #101B2B;
+            --accent-gold: #C6A66B;
+            --line-mist: #EAECEF;
+            --text-body: #343A40;
+        }
+
         body {
-            background-color: #08090C;
-            color: #F3F4F6;
+            background-color: var(--bg-ivory);
+            color: var(--text-body);
             overflow-x: hidden;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
         }
 
-        /* Grille HUD & Radar d'arrière-plan */
-        .hud-grid-bg {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+        /* Surfaces architecturales épurées */
+        .atelier-panel {
+            background-color: #FFFFFF;
+            border: 1px solid #EAECEF;
         }
 
-        .glass-panel {
-            background: rgba(16, 19, 24, 0.78);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .atelier-card {
+            background-color: #FFFFFF;
+            border: 1px solid #EAECEF;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
         }
 
-        .glass-card {
-            background: linear-gradient(145deg, rgba(23, 27, 34, 0.9), rgba(12, 15, 20, 0.95));
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        .atelier-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(198, 166, 107, 0.75);
+            box-shadow: 0 24px 44px -20px rgba(16, 27, 43, 0.22);
         }
 
-        .glass-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(16, 185, 129, 0.5);
-            box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.2);
+        /* Animation lente Ken Burns pour le Hero */
+        @keyframes heroKenBurns {
+            0% { transform: scale(1.02); }
+            100% { transform: scale(1.09); }
+        }
+        .hero-ken-burns {
+            animation: heroKenBurns 26s ease-in-out infinite alternate;
         }
 
-        /* Animation Shimmer pour badge EXCLUSIVITÉ */
+        /* Reflet subtil sur badge Exclusivité */
         @keyframes shimmer {
             0% { background-position: -200% center; }
             100% { background-position: 200% center; }
         }
         .badge-shimmer {
-            background: linear-gradient(90deg, #D97706 0%, #FDE68A 50%, #D97706 100%);
+            background: linear-gradient(90deg, #B39154 0%, #E7D2A3 50%, #B39154 100%);
             background-size: 200% auto;
-            animation: shimmer 2.8s linear infinite;
+            animation: shimmer 3.5s linear infinite;
         }
 
-        /* Animation Radar Sweep sur la carte */
-        @keyframes radarSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+        /* Halo discret sur les repères de carte */
+        @keyframes pinHalo {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.85); opacity: 0; }
+            100% { transform: scale(1.85); opacity: 0; }
         }
-        .radar-sweep {
-            transform-origin: 50% 50%;
-            animation: radarSpin 14s linear infinite;
-        }
-
-        /* Animation Pin Pulse */
-        @keyframes pinRing {
-            0% { transform: scale(0.8); opacity: 0.9; }
-            100% { transform: scale(2.4); opacity: 0; }
-        }
-        .pin-pulse {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: pinRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        .pin-halo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: currentColor;
+            animation: pinHalo 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
         }
 
-        /* Sliders personnalisés pour le simulateur de prêt */
-        input[type="range"] {
-            -webkit-appearance: none;
-            background: rgba(255, 255, 255, 0.1);
-            height: 6px;
-            border-radius: 999px;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #10B981;
-            border: 2px solid #08090C;
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
-        }
-
-        /* Scroll Reveal */
+        /* Révélation au défilement */
         .reveal {
             opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(18px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 7px; }
-        ::-webkit-scrollbar-track { background: #08090C; }
-        ::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #10B981; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+        /* Scrollbar sobre */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #EAECEF; }
+        ::-webkit-scrollbar-thumb { background: #9AA3B0; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #101B2B; }
+
+        :focus-visible { outline: 2px solid #C6A66B; outline-offset: 2px; }
+        button, [role="button"], select, label[for], input[type="checkbox"], input[type="file"] { cursor: pointer; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
-<body class="font-sans antialiased hud-grid-bg selection:bg-d8-emerald selection:text-obsidian">
+<body class="font-sans antialiased selection:bg-champagne selection:text-navy">
 
     <!-- Conteneur Notifications Toast -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ========================================== -->
-    <!-- NAVBAR HUD DYNASTY 8                       -->
+    <!-- EN-TÊTE ARCHITECTURAL DINASTY 8 IMMO       -->
     <!-- ========================================== -->
-    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-champagne/25 text-ivory">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                
-                <!-- Identité Visuelle -->
+
+                <!-- Monogramme & Signature -->
                 <a href="#top" onclick="switchView('public'); playSound('click')" class="flex items-center gap-3.5 group">
-                    <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-d8-emerald to-emerald-800 flex items-center justify-center border border-d8-emerald/60 shadow-[0_0_20px_rgba(16,185,129,0.35)] group-hover:scale-105 transition-transform">
-                        <span class="font-hud font-bold text-2xl text-white">D8</span>
-                        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-d8-gold animate-ping"></span>
-                        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-d8-gold"></span>
+                    <div class="w-11 h-11 rounded-xl bg-navyLight flex items-center justify-center border border-champagne/65 group-hover:border-champagne transition-colors">
+                        <span class="font-display font-bold text-2xl text-champagne leading-none tracking-tight">D8</span>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-display font-bold text-xl tracking-tight text-white">DYNASTY <span class="text-d8-emerald">8</span></span>
-                            <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-hud font-bold uppercase tracking-widest bg-d8-emerald/15 text-d8-emerald border border-d8-emerald/30 rounded">LS-NET</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-display font-bold text-2xl tracking-wide text-ivory">DINASTY <span class="text-champagne">8</span> IMMO</span>
+                            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.2em] bg-champagne/10 text-champagne border border-champagne/30 rounded">Maison Privée</span>
                         </div>
-                        <p class="text-[11px] font-hud uppercase tracking-[0.2em] text-gray-400">Real Estate & Luxury Estates</p>
+                        <p class="text-[11px] uppercase tracking-[0.22em] text-ivory/60">Propriétés &amp; Conseil Immobilier</p>
                     </div>
                 </a>
 
-                <!-- Navigation Centrale -->
-                <nav class="hidden md:flex items-center gap-7">
-                    <a href="#radar-map" onclick="switchView('public'); playSound('click')" class="text-sm font-medium text-gray-300 hover:text-d8-emerald transition-colors flex items-center gap-1.5">
-                        <i class="fa-solid fa-satellite-dish text-xs text-d8-emerald"></i> Carte Radar
+                <!-- Navigation Éditoriale -->
+                <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-8">
+                    <a href="#radar-map" onclick="switchView('public'); playSound('click')" class="text-xs font-semibold uppercase tracking-[0.16em] text-ivory/80 hover:text-champagne transition-colors flex items-center gap-2">
+                        <span class="font-mono text-[10px] text-champagne">01</span> Carte &amp; Secteurs
                     </a>
-                    <a href="#catalogue" onclick="switchView('public'); playSound('click')" class="text-sm font-medium text-gray-300 hover:text-d8-emerald transition-colors flex items-center gap-1.5">
-                        <i class="fa-solid fa-building text-xs text-d8-gold"></i> Propriétés
+                    <a href="#catalogue" onclick="switchView('public'); playSound('click')" class="text-xs font-semibold uppercase tracking-[0.16em] text-ivory/80 hover:text-champagne transition-colors flex items-center gap-2">
+                        <span class="font-mono text-[10px] text-champagne">02</span> Collection
                     </a>
-                    <a href="#recrutement" onclick="switchView('public'); playSound('click')" class="text-sm font-medium text-gray-300 hover:text-d8-emerald transition-colors flex items-center gap-1.5">
-                        <i class="fa-solid fa-id-badge text-xs text-d8-emerald"></i> Carrières & CV
+                    <a href="#recrutement" onclick="switchView('public'); playSound('click')" class="text-xs font-semibold uppercase tracking-[0.16em] text-ivory/80 hover:text-champagne transition-colors flex items-center gap-2">
+                        <span class="font-mono text-[10px] text-champagne">03</span> Carrières &amp; Contact
                     </a>
                 </nav>
 
-                <!-- Contrôles Droite (Audio HUD + Espace Direction) -->
+                <!-- Actions Droite -->
                 <div class="flex items-center gap-2.5">
-                    <button onclick="toggleAudio()" id="audio-toggle-btn" class="p-2.5 rounded-xl bg-surfaceLight hover:bg-white/10 border border-white/10 text-d8-emerald transition-all" title="Activer/Désactiver les sons d'interface">
+                    <a href="#recrutement" onclick="playSound('click')" class="hidden lg:inline-flex min-h-[44px] px-5 py-2.5 rounded-xl bg-champagne hover:bg-champagneHover text-navy font-bold text-xs uppercase tracking-[0.14em] transition-colors items-center gap-2">
+                        <span>Prendre Contact</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                    </a>
+
+                    <button onclick="toggleAudio()" id="audio-toggle-btn" aria-label="Activer ou désactiver les sons" class="min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-navyLight hover:bg-white/10 border border-white/15 text-champagne transition-colors" title="Activer/Désactiver les sons d'interface">
                         <i id="audio-icon" class="fa-solid fa-volume-high text-sm"></i>
                     </button>
 
-                    
-
-                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-surfaceLight border border-white/10 text-gray-300">
+                    <button onclick="toggleMobileMenu()" aria-label="Ouvrir le menu" class="md:hidden min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-navyLight border border-white/15 text-ivory">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
@@ -212,10 +209,10 @@
         </div>
 
         <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-white/10 px-4 py-4 space-y-2">
-            <a href="#radar-map" onclick="switchView('public'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5">Carte Interactive Los Santos</a>
-            <a href="#catalogue" onclick="switchView('public'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5">Catalogue Immobilier</a>
-            <a href="#recrutement" onclick="switchView('public'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5">Postuler (Envoyer CV)</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-navy border-t border-champagne/20 px-4 py-4 space-y-2">
+            <a href="#radar-map" onclick="switchView('public'); toggleMobileMenu()" class="block px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-widest text-ivory hover:bg-navyLight">01 &bull; Carte Interactive des Secteurs</a>
+            <a href="#catalogue" onclick="switchView('public'); toggleMobileMenu()" class="block px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-widest text-ivory hover:bg-navyLight">02 &bull; Collection Immobilière</a>
+            <a href="#recrutement" onclick="switchView('public'); toggleMobileMenu()" class="block px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-widest text-ivory hover:bg-navyLight">03 &bull; Carrières &amp; Contact</a>
         </div>
     </header>
 
@@ -223,173 +220,209 @@
     <!-- VUE PUBLIQUE                               -->
     <!-- ========================================== -->
     <main id="public-view">
-        
-        <!-- HERO SECTION IMMERSIVE -->
-        <section id="top" class="relative pt-14 pb-20 lg:pt-20 lg:pb-28 overflow-hidden border-b border-white/10">
-            <!-- Halo lumineux d'arrière-plan -->
-            <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-d8-emerald/15 rounded-full blur-[130px] pointer-events-none"></div>
-            <div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-d8-gold/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    
-                    <!-- Texte & CTA -->
+        <!-- ========================================== -->
+        <!-- HERO IMMERSIF PLEINE HAUTEUR               -->
+        <!-- ========================================== -->
+        <section id="top" class="relative min-h-[86vh] lg:min-h-[90vh] flex flex-col justify-between bg-navy text-ivory overflow-hidden border-b border-champagne/25">
+            <!-- Photographie Plein Écran -->
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85" alt="Architecture contemporaine de prestige Dinasty 8 Immo" class="absolute inset-0 w-full h-full object-cover object-center hero-ken-burns">
+
+            <!-- Superpositions Gradient Éditoriales -->
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-navy/35"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/60 to-navy/20"></div>
+
+            <!-- Contenu Principal Hero -->
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-20 pb-8 my-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+
+                    <!-- Colonne Éditoriale Gauche -->
                     <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surfaceLight border border-d8-emerald/40 text-xs font-hud uppercase tracking-widest text-d8-emerald">
-                            <span class="w-2 h-2 rounded-full bg-d8-emerald animate-ping"></span>
-                            <span>Serveur Immobilier En Ligne • San Andreas</span>
+                        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-navy/80 backdrop-blur-md border border-champagne/40 text-xs font-semibold uppercase tracking-[0.2em] text-champagne">
+                            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+                            <span>Dinasty 8 IMMO &bull; Sélection Privée</span>
                         </div>
 
-                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
-                            Dominez le marché immobilier de <span class="text-transparent bg-clip-text bg-gradient-to-r from-d8-emerald via-emerald-300 to-d8-gold">Los Santos</span>.
+                        <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold text-ivory leading-[1.03] tracking-tight">
+                            L'excellence architecturale, portée par <span class="text-champagne italic font-semibold">Dinasty 8</span>.
                         </h1>
 
-                        <p class="text-gray-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-                            Explorez nos propriétés exclusives via le radar interactif par quartier, trouvez un bien à acheter ou à louer, ou déposez votre candidature pour rejoindre l'élite des agents Dynasty 8.
+                        <p class="text-ivory/85 text-base sm:text-lg max-w-xl leading-relaxed font-normal">
+                            Une sélection exigeante de résidences, villas contemporaines et propriétés de caractère. Explorez la carte par secteur, filtrez selon vos critères et organisez votre visite privée.
                         </p>
 
-                        <div class="flex flex-wrap gap-4 pt-2">
-                            <a href="#radar-map" onclick="playSound('click')" onmouseenter="playSound('hover')" class="px-7 py-4 rounded-2xl bg-d8-emerald hover:bg-emerald-400 text-obsidian font-hud font-bold text-sm sm:text-base uppercase tracking-wider shadow-[0_0_30px_rgba(16,185,129,0.4)] transition-all flex items-center gap-2.5">
-                                <i class="fa-solid fa-crosshairs"></i>
-                                <span>Explorer la Carte Radar</span>
+                        <div class="flex flex-wrap gap-3.5 pt-1">
+                            <a href="#catalogue" onclick="playSound('click')" onmouseenter="playSound('hover')" class="min-h-[48px] px-7 py-3.5 rounded-xl bg-champagne hover:bg-champagneHover text-navy font-bold text-xs sm:text-sm uppercase tracking-[0.14em] transition-colors flex items-center gap-3 shadow-xl">
+                                <span>Découvrir la Collection</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
                             </a>
-                            <a href="#recrutement" onclick="playSound('click')" onmouseenter="playSound('hover')" class="px-7 py-4 rounded-2xl bg-surfaceLight hover:bg-white/10 border border-white/15 text-white font-hud font-bold text-sm sm:text-base uppercase tracking-wider transition-all flex items-center gap-2.5">
-                                <i class="fa-solid fa-file-signature text-d8-gold"></i>
-                                <span>Rejoindre l'Agence (CV)</span>
+                            <a href="#radar-map" onclick="playSound('click')" onmouseenter="playSound('hover')" class="min-h-[48px] px-7 py-3.5 rounded-xl bg-navy/80 hover:bg-navyLight backdrop-blur-md border border-white/25 text-ivory font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] transition-colors flex items-center gap-2.5">
+                                <i class="fa-solid fa-compass text-champagne"></i>
+                                <span>Carte Interactive</span>
                             </a>
                         </div>
 
-                        <!-- Métriques HUD Temps Réel -->
-                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+                        <!-- Indicateurs Clés -->
+                        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/15 max-w-lg">
                             <div>
-                                <p class="font-hud text-2xl sm:text-3xl font-bold text-white" id="hero-stat-available">0</p>
-                                <p class="text-xs text-gray-400 uppercase tracking-wider font-hud">Biens Disponibles</p>
+                                <p class="font-display text-3xl sm:text-4xl font-bold text-ivory leading-none" id="hero-stat-available">0</p>
+                                <p class="text-[11px] text-ivory/70 uppercase tracking-[0.16em] font-medium mt-1.5">Biens Disponibles</p>
                             </div>
-                            <div>
-                                <p class="font-hud text-2xl sm:text-3xl font-bold text-d8-gold" id="hero-stat-exclusive">0</p>
-                                <p class="text-xs text-gray-400 uppercase tracking-wider font-hud">Exclusivités VIP</p>
+                            <div class="border-l border-white/15 pl-6">
+                                <p class="font-display text-3xl sm:text-4xl font-bold text-champagne leading-none" id="hero-stat-exclusive">0</p>
+                                <p class="text-[11px] text-ivory/70 uppercase tracking-[0.16em] font-medium mt-1.5">Exclusivités</p>
                             </div>
-                            <div>
-                                <p class="font-hud text-2xl sm:text-3xl font-bold text-d8-emerald">7 Zones</p>
-                                <p class="text-xs text-gray-400 uppercase tracking-wider font-hud">Couverture Map</p>
+                            <div class="border-l border-white/15 pl-6">
+                                <p class="font-display text-3xl sm:text-4xl font-bold text-ivory leading-none">7</p>
+                                <p class="text-[11px] text-ivory/70 uppercase tracking-[0.16em] font-medium mt-1.5">Secteurs Couverts</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Carte Aperçu Dynamique Hero -->
+                    <!-- Colonne Droite : Pièce Maîtresse / À la une -->
                     <div class="lg:col-span-5">
-                        <div id="hero-card" class="glass-panel rounded-3xl p-4 border border-d8-emerald/30 shadow-2xl relative group cursor-pointer">
-                            <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden">
+                        <div id="hero-card" class="bg-navy/90 backdrop-blur-md rounded-2xl p-4 border border-champagne/45 shadow-2xl relative group cursor-pointer">
+                            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-champagne/90 pb-3 mb-3 border-b border-white/10">
+                                <span>Sélection de la Maison</span>
+                                <span>Consulter la fiche &rarr;</span>
+                            </div>
+
+                            <div class="relative h-56 sm:h-64 rounded-xl overflow-hidden bg-navyLight">
                                 <img id="hero-img" src="" alt="Bien à la une" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
-                                
-                                <div class="absolute top-3 left-3 flex gap-2">
-                                    <span class="px-3 py-1 rounded-lg badge-shimmer text-obsidian font-hud font-bold text-xs uppercase tracking-wider shadow-lg">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent"></div>
+
+                                <div class="absolute top-3 left-3">
+                                    <span class="px-3 py-1 rounded-lg badge-shimmer text-navy font-bold text-[11px] uppercase tracking-wider shadow">
                                         <i class="fa-solid fa-star mr-1"></i> À la une
                                     </span>
                                 </div>
 
-                                <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
-                                    <div>
-                                        <p id="hero-district" class="text-xs font-hud uppercase tracking-widest text-d8-emerald"></p>
-                                        <h3 id="hero-title" class="font-display text-xl font-bold text-white"></h3>
+                                <div class="absolute bottom-3.5 left-4 right-4 flex justify-between items-end gap-3">
+                                    <div class="min-w-0">
+                                        <p id="hero-district" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne truncate"></p>
+                                        <h3 id="hero-title" class="font-display text-2xl font-bold text-ivory leading-tight truncate"></h3>
                                     </div>
-                                    <span id="hero-price" class="font-hud text-2xl font-bold text-d8-gold"></span>
+                                    <span id="hero-price" class="font-display font-bold text-xl sm:text-2xl text-champagne shrink-0"></span>
                                 </div>
                             </div>
-                            <div class="mt-3 flex items-center justify-between px-2 py-1 text-xs text-gray-400 font-hud">
-                                <span><i class="fa-solid fa-bed text-d8-emerald mr-1"></i> <b id="hero-rooms" class="font-normal"></b></span>
-                                <span><i class="fa-solid fa-car text-d8-emerald mr-1"></i> <b id="hero-garage" class="font-normal"></b></span>
-                                <span><i class="fa-solid fa-key text-d8-gold mr-1"></i> <b id="hero-type" class="font-normal"></b></span>
+
+                            <div class="mt-3 pt-2.5 flex items-center justify-between px-1 text-xs text-ivory/80 border-t border-white/10">
+                                <span><i class="fa-solid fa-bed text-champagne mr-1.5"></i> <b id="hero-rooms" class="font-medium"></b></span>
+                                <span><i class="fa-solid fa-car text-champagne mr-1.5"></i> <b id="hero-garage" class="font-medium"></b></span>
+                                <span><i class="fa-solid fa-key text-champagne mr-1.5"></i> <b id="hero-type" class="font-medium"></b></span>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Barre de Recherche Rapide Ancrée en Bas du Hero -->
+            <div class="relative z-10 w-full border-t border-white/15 bg-navy/90 backdrop-blur-md">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                    <form onsubmit="event.preventDefault(); document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-champagne shrink-0 px-1">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span>Recherche Rapide</span>
+                        </div>
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ivory/50 text-xs"></i>
+                            <input type="text" aria-label="Recherche rapide de propriété" oninput="document.getElementById('search-input').value = this.value; filterProperties();" placeholder="Saisissez un secteur, un nom de résidence ou un équipement..." class="w-full min-h-[44px] pl-9 pr-4 py-2 rounded-xl bg-navyLight border border-white/15 focus:border-champagne outline-none text-sm text-ivory placeholder-ivory/50">
+                        </div>
+                        <a href="#catalogue" onclick="playSound('click')" class="min-h-[44px] px-6 py-2.5 rounded-xl bg-champagne hover:bg-champagneHover text-navy font-bold text-xs uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shrink-0">
+                            <span>Voir les Résultats</span>
+                            <i class="fa-solid fa-arrow-down text-[11px]"></i>
+                        </a>
+                    </form>
                 </div>
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- CARTE RADAR INTERACTIVE DE LOS SANTOS      -->
+        <!-- 01 / CARTE INTERACTIVE DES SECTEURS        -->
         <!-- ========================================== -->
-        <section id="radar-map" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <section id="radar-map" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-mist gap-4">
                 <div>
-                    <div class="flex items-center gap-2 text-d8-emerald font-hud text-xs font-bold uppercase tracking-[0.25em] mb-1">
-                        <i class="fa-solid fa-satellite"></i> Système GPS San Andreas
+                    <div class="flex items-center gap-2.5 text-champagne text-xs font-mono font-semibold uppercase tracking-[0.22em] mb-2">
+                        <span>01 / CARTOGRAPHIE IMMOBILIÈRE</span>
                     </div>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Carte Interactive des Quartiers</h2>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-navy tracking-tight">Carte Interactive des Secteurs</h2>
                 </div>
-                <button onclick="selectDistrict('Tous')" id="reset-district-btn" class="px-4 py-2.5 rounded-xl bg-surfaceLight hover:bg-d8-emerald hover:text-obsidian border border-white/15 text-xs font-hud font-bold uppercase tracking-wider text-gray-200 transition-all self-start md:self-auto">
-                    <i class="fa-solid fa-globe mr-1.5"></i> Afficher tous les quartiers
+                <button onclick="selectDistrict('Tous')" id="reset-district-btn" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-white hover:bg-navy text-navy hover:text-ivory border border-mist text-xs font-semibold uppercase tracking-widest transition-colors self-start md:self-auto shadow-sm">
+                    <i class="fa-solid fa-layer-group mr-1.5 text-champagne"></i> Afficher tous les secteurs
                 </button>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                
-                <!-- Carte Vectorielle Stylisée GTA / Radar (7 colonnes) -->
-                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 border border-d8-emerald/30 relative overflow-hidden flex flex-col justify-between min-h-[430px]">
-                    <div class="flex justify-between items-center text-xs font-hud text-gray-400 mb-3 z-10">
-                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-d8-emerald"></span> CLIQUEZ SUR UN POINT POUR VOIR LE BIEN</span>
-                        <span class="text-d8-emerald">GPS // 34.0522° N, 118.2437° W</span>
+
+                <!-- Carte (7 colonnes) -->
+                <div class="lg:col-span-7 atelier-panel rounded-2xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between min-h-[440px] shadow-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-anthracite/80 mb-3 z-10">
+                        <span class="flex items-center gap-2 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-champagne"></span> Cliquez sur un repère pour ouvrir la fiche détaillée</span>
+                        <span class="font-mono text-[11px] font-semibold text-navy">Dinasty 8 &bull; ATLAS</span>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3 text-[11px] font-hud uppercase tracking-wider text-gray-300">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5 pb-3 border-b border-mist text-xs font-medium text-anthracite">
                         <div class="flex flex-wrap gap-4">
-                            <span><i class="fa-solid fa-circle text-d8-emerald mr-1"></i>Disponible</span>
-                            <span><i class="fa-solid fa-circle text-d8-gold mr-1"></i>Exclusivité</span>
-                            <span><i class="fa-solid fa-circle text-red-500 mr-1"></i>Vendu</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>Disponible</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-champagne inline-block"></span>Exclusivité</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>Vendu</span>
                         </div>
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="map-show-sold" onchange="filterProperties()" class="accent-emerald-500"> Afficher les vendus</label>
+                        <label class="flex items-center gap-2 cursor-pointer select-none min-h-[32px]">
+                            <input type="checkbox" id="map-show-sold" onchange="filterProperties()" class="accent-[#101B2B] w-4 h-4 rounded">
+                            <span>Afficher les vendus</span>
+                        </label>
                     </div>
-                    <div id="map-box" class="relative w-full min-h-[260px] rounded-2xl overflow-hidden border border-white/10 bg-[#0b1620] select-none">
-                        <img id="map-img" alt="Carte de Los Santos" class="w-full block" draggable="false">
-                        <div id="map-empty" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-gray-400 p-6">Image de carte introuvable : place le fichier carte-gta5.jpg à côté du site.</div>
+
+                    <div id="map-box" class="relative w-full min-h-[280px] rounded-xl overflow-hidden border border-mist bg-navy select-none">
+                        <img id="map-img" alt="Carte immobilière" class="w-full block" draggable="false">
+                        <div id="map-empty" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-ivory/80 p-6">
+                            Image de carte introuvable : placez le fichier de carte configuré à côté du site.
+                        </div>
                         <div id="map-pins"></div>
                     </div>
                 </div>
 
-                <!-- Panneau Télémétrie du Quartier Sélectionné (5 colonnes) -->
-                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col justify-between">
+                <!-- Panneau Sectoriel (5 colonnes) -->
+                <div class="lg:col-span-5 atelier-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                        <div class="flex items-start justify-between border-b border-mist pb-5 mb-5 gap-3">
                             <div>
-                                <span class="text-[11px] font-hud uppercase tracking-widest text-d8-emerald">Analyse Sectorielle</span>
-                                <h3 id="district-panel-title" class="font-display text-2xl font-bold text-white mt-0.5">Tous les quartiers</h3>
+                                <span class="text-[11px] font-mono font-semibold uppercase tracking-widest text-champagne">Analyse du Secteur</span>
+                                <h3 id="district-panel-title" class="font-display text-2xl sm:text-3xl font-bold text-navy mt-1">Tous les quartiers</h3>
                             </div>
-                            <span id="district-panel-tier" class="px-3 py-1 rounded-lg bg-d8-gold/15 border border-d8-gold/40 text-d8-gold font-hud font-bold text-xs uppercase">
+                            <span id="district-panel-tier" class="px-3 py-1.5 rounded-lg bg-navy text-champagne font-semibold text-xs uppercase tracking-wider shrink-0">
                                 Île Complète
                             </span>
                         </div>
 
-                        <p id="district-panel-desc" class="text-sm text-gray-300 leading-relaxed mb-6">
-                            Vue d'ensemble du portefeuille immobilier Dynasty 8 sur l'ensemble de San Andreas. Sélectionnez un point sur le radar ou un bouton ci-dessous pour isoler un secteur.
+                        <p id="district-panel-desc" class="text-sm text-anthracite/85 leading-relaxed mb-6">
+                            Vue d'ensemble du portefeuille immobilier Dinasty 8. Sélectionnez un repère sur la carte ou un secteur ci-dessous pour filtrer les annonces.
                         </p>
 
-                        <!-- Statistiques dynamiques du quartier -->
-                        <div class="grid grid-cols-2 gap-3 mb-6">
-                            <div class="p-3.5 rounded-2xl bg-surfaceLight border border-white/5">
-                                <span class="text-[11px] font-hud uppercase text-gray-400 block">Biens dans la zone</span>
-                                <span id="district-stat-count" class="font-hud text-2xl font-bold text-white">0</span>
+                        <!-- Indicateurs Sectoriels -->
+                        <div class="grid grid-cols-2 gap-3.5 mb-6">
+                            <div class="p-4 rounded-xl bg-ivory border border-mist">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-anthracite/70 block">Biens dans la zone</span>
+                                <span id="district-stat-count" class="font-display text-3xl font-bold text-navy mt-0.5 block">0</span>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-surfaceLight border border-white/5">
-                                <span class="text-[11px] font-hud uppercase text-gray-400 block">Prix Moyen</span>
-                                <span id="district-stat-avg" class="font-hud text-2xl font-bold text-d8-emerald">$0</span>
+                            <div class="p-4 rounded-xl bg-ivory border border-mist">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-anthracite/70 block">Estimation Moyenne</span>
+                                <span id="district-stat-avg" class="font-display text-3xl font-bold text-champagne mt-0.5 block">$0</span>
                             </div>
                         </div>
 
-                        <!-- Boutons rapides des quartiers -->
+                        <!-- Sélecteur de Secteurs -->
                         <div>
-                            <span class="text-[11px] font-hud uppercase tracking-wider text-gray-400 block mb-2.5">Accès rapide par secteur :</span>
-                            <div class="flex flex-wrap gap-2" id="district-quick-pills">
-                                <!-- Généré en JS -->
-                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-anthracite/75 block mb-3">Filtrer par secteur :</span>
+                            <div class="flex flex-wrap gap-2" id="district-quick-pills"></div>
                         </div>
                     </div>
 
-                    <div class="pt-6 mt-6 border-t border-white/10">
-                        <a href="#catalogue" onclick="playSound('click')" class="w-full py-3.5 rounded-xl bg-surfaceLight hover:bg-d8-emerald hover:text-obsidian border border-d8-emerald/40 text-d8-emerald font-hud font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2">
-                            <span>Voir les biens filtrés ci-dessous</span>
-                            <i class="fa-solid fa-arrow-down"></i>
+                    <div class="pt-6 mt-6 border-t border-mist">
+                        <a href="#catalogue" onclick="playSound('click')" class="w-full min-h-[46px] py-3.5 rounded-xl bg-navy hover:bg-navyLight text-ivory font-semibold text-xs uppercase tracking-widest transition-colors flex items-center justify-center gap-2.5">
+                            <span>Consulter les annonces correspondantes</span>
+                            <i class="fa-solid fa-arrow-down text-champagne"></i>
                         </a>
                     </div>
                 </div>
@@ -397,132 +430,139 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- CATALOGUE DYNAMIQUE DES PROPRIÉTÉS         -->
+        <!-- 02 / COLLECTION & CATALOGUE IMMOBILIER     -->
         <!-- ========================================== -->
-        <section id="catalogue" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-                <div>
-                    <span class="text-d8-gold font-hud text-xs font-bold uppercase tracking-[0.25em] block mb-1">Base de Données Immobilière</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
-                        Catalogue <span id="active-district-label" class="text-d8-emerald">San Andreas</span>
-                    </h2>
-                </div>
-
-                <!-- Filtres & Recherche -->
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
-                        <input type="text" id="search-input" oninput="filterProperties()" placeholder="Rechercher un bien, garage..." class="w-full sm:w-64 pl-9 pr-4 py-2.5 rounded-xl bg-surfaceLight border border-white/10 focus:border-d8-emerald outline-none text-sm text-white placeholder-gray-500">
+        <section id="catalogue" class="py-14 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="flex flex-col gap-6 mb-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between pb-6 border-b border-mist gap-4">
+                    <div>
+                        <span class="text-champagne text-xs font-mono font-semibold uppercase tracking-[0.22em] block mb-2">02 / PORTEFEUILLE IMMOBILIER</span>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold text-navy tracking-tight">
+                            Collection <span id="active-district-label" class="text-champagne italic">Los Santos</span>
+                        </h2>
                     </div>
+                    <p class="text-xs sm:text-sm text-anthracite/75 max-w-md">Affinez votre recherche par statut, transaction ou budget, puis ouvrez la fiche d'un bien pour préparer une visite.</p>
+                </div>
 
-                    <select id="status-filter" onchange="filterProperties(); playSound('click')" class="px-4 py-2.5 rounded-xl bg-surfaceLight border border-white/10 focus:border-d8-emerald outline-none text-sm text-gray-200 font-medium cursor-pointer">
-                        <option value="ALL">Tous les statuts</option>
-                        <option value="NOUVEAU">Nouveautés</option>
-                        <option value="EXCLUSIVITÉ">Exclusivités VIP</option>
-                        <option value="DISPONIBLE">Disponibles (Non vendus)</option>
-                        <option value="VENDU">Biens Vendus</option>
-                    </select>
+                <!-- Barre de Filtres Unifiée -->
+                <div class="atelier-panel rounded-2xl p-4 shadow-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div class="relative lg:col-span-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-anthracite/50 text-xs"></i>
+                            <input type="text" id="search-input" oninput="filterProperties()" placeholder="Mot-clé, quartier, garage..." class="w-full min-h-[44px] pl-9 pr-4 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-sm text-navy placeholder-anthracite/50">
+                        </div>
 
-                    <select id="type-filter" onchange="filterProperties(); playSound('click')" class="px-4 py-2.5 rounded-xl bg-surfaceLight border border-white/10 focus:border-d8-emerald outline-none text-sm text-gray-200 font-medium cursor-pointer">
-                        <option value="ALL">Achat &amp; Location</option>
-                        <option value="ACHAT">Achat</option>
-                        <option value="LOCATION">Location</option>
-                    </select>
+                        <select id="status-filter" onchange="filterProperties(); playSound('click')" aria-label="Filtrer par statut" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-sm text-navy font-medium">
+                            <option value="ALL">Tous les statuts</option>
+                            <option value="NOUVEAU">Nouveautés</option>
+                            <option value="EXCLUSIVITÉ">Exclusivités VIP</option>
+                            <option value="DISPONIBLE">Disponibles (Non vendus)</option>
+                            <option value="VENDU">Biens Vendus</option>
+                        </select>
 
-                    <select id="budget-filter" onchange="filterProperties(); playSound('click')" class="px-4 py-2.5 rounded-xl bg-surfaceLight border border-white/10 focus:border-d8-emerald outline-none text-sm text-gray-200 font-medium cursor-pointer">
-                        <option value="ALL">Tous budgets</option>
-                        <option value="500000">≤ $500K</option>
-                        <option value="1000000">≤ $1M</option>
-                        <option value="2000000">≤ $2M</option>
-                        <option value="MAX">&gt; $2M</option>
-                    </select>
+                        <select id="type-filter" onchange="filterProperties(); playSound('click')" aria-label="Filtrer par type de transaction" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-sm text-navy font-medium">
+                            <option value="ALL">Achat &amp; Location</option>
+                            <option value="ACHAT">Achat</option>
+                            <option value="LOCATION">Location</option>
+                        </select>
 
-                    <select id="sort-select" onchange="filterProperties(); playSound('click')" class="px-4 py-2.5 rounded-xl bg-surfaceLight border border-white/10 focus:border-d8-emerald outline-none text-sm text-gray-200 font-medium cursor-pointer">
-                        <option value="newest">Tri : Récents</option>
-                        <option value="price-asc">Prix : Croissant</option>
-                        <option value="price-desc">Prix : Décroissant</option>
-                    </select>
+                        <select id="budget-filter" onchange="filterProperties(); playSound('click')" aria-label="Filtrer par budget" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-sm text-navy font-medium">
+                            <option value="ALL">Tous budgets</option>
+                            <option value="500000">&le; $500K</option>
+                            <option value="1000000">&le; $1M</option>
+                            <option value="2000000">&le; $2M</option>
+                            <option value="MAX">&gt; $2M</option>
+                        </select>
+
+                        <select id="sort-select" onchange="filterProperties(); playSound('click')" aria-label="Trier les propriétés" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-sm text-navy font-medium">
+                            <option value="newest">Tri : Récents</option>
+                            <option value="price-asc">Prix : Croissant</option>
+                            <option value="price-desc">Prix : Décroissant</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
-            <!-- Grille des Cartes -->
-            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Généré dynamiquement -->
-            </div>
+            <!-- Grille des Cartes Immobilières -->
+            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
-            <!-- Aucun résultat -->
-            <div id="no-results" class="hidden glass-panel rounded-3xl p-12 text-center border border-white/10">
-                <i class="fa-solid fa-building-circle-xmark text-4xl text-gray-600 mb-3"></i>
-                <h3 class="font-display text-xl font-bold text-white">Aucune propriété trouvée</h3>
-                <p class="text-sm text-gray-400 mt-1">Modifiez vos filtres ou réinitialisez le secteur sur la carte radar.</p>
-                <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-d8-emerald text-obsidian font-hud font-bold text-xs uppercase tracking-wider">Réinitialiser les filtres</button>
+            <!-- État Vide -->
+            <div id="no-results" class="hidden atelier-panel rounded-2xl p-12 text-center shadow-sm">
+                <i class="fa-solid fa-building-circle-xmark text-4xl text-anthracite/35 mb-3"></i>
+                <h3 class="font-display text-2xl font-bold text-navy">Aucune propriété trouvée</h3>
+                <p class="text-sm text-anthracite/75 mt-1">Modifiez vos critères de recherche ou réinitialisez le secteur sur la carte.</p>
+                <button onclick="resetAllFilters()" class="mt-5 min-h-[44px] px-6 py-3 rounded-xl bg-navy hover:bg-navyLight text-ivory font-semibold text-xs uppercase tracking-wider transition-colors">Réinitialiser les filtres</button>
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- PORTAIL RECRUTEMENT & DÉPÔT DE CV          -->
+        <!-- 03 / CARRIÈRES, COLLABORATIONS & CONTACT   -->
         <!-- ========================================== -->
-        <section id="recrutement" class="py-20 border-t border-white/10 bg-surface/50 reveal">
+        <section id="recrutement" class="py-16 lg:py-24 border-t border-mist bg-white reveal">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    
-                    <!-- Présentation Carrières -->
+
+                    <!-- Présentation Maison & Engagements -->
                     <div class="lg:col-span-5 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-d8-gold/15 border border-d8-gold/30 text-d8-gold font-hud text-xs font-bold uppercase tracking-widest">
-                            <i class="fa-solid fa-briefcase"></i> Recrutement & Collaborations
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory border border-champagne/45 text-navy text-xs font-mono font-semibold uppercase tracking-widest">
+                            <span>03 / CARRIÈRES &amp; CONTACT</span>
                         </div>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-                            Intégrez l'équipe <span class="text-d8-emerald">Dynasty 8 Immo</span>
+
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold text-navy leading-[1.08]">
+                            Rejoignez la Maison <span class="text-champagne italic">Dinasty 8</span>
                         </h2>
-                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
-                            Envie de devenir agent immobilier, de collaborer sur un projet ou de monter un partenariat avec Dynasty 8 ? Remplissez le formulaire : votre demande arrive directement à la direction. Remplissez la fiche et joignez votre CV : la direction vous répondra sur Discord ou en ville.
+
+                        <p class="text-anthracite/80 text-sm sm:text-base leading-relaxed">
+                            Vous souhaitez intégrer notre équipe de conseillers, proposer un partenariat ou transmettre une demande particulière ? Complétez le formulaire et joignez votre CV ou portfolio pour un suivi direct par la direction.
                         </p>
 
-                        <div class="space-y-3 pt-2">
-                            <div class="glass-panel p-4 rounded-2xl flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-xl bg-d8-emerald/15 text-d8-emerald flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-percent"></i>
+                        <div class="space-y-3.5 pt-2">
+                            <div class="p-5 rounded-2xl bg-ivory border border-mist flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-navy text-champagne flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-handshake"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-display font-bold text-white text-sm">Commissions & Primes</h4>
-                                    <p class="text-xs text-gray-400 mt-0.5">Rémunération indexée sur vos ventes + bonus sur les villas de luxe.</p>
+                                    <h4 class="font-display font-bold text-navy text-xl">Accompagnement &amp; Rémunération</h4>
+                                    <p class="text-xs sm:text-sm text-anthracite/75 mt-1 leading-relaxed">Un cadre structuré, des outils dédiés et une valorisation sur l'ensemble des transactions conclues.</p>
                                 </div>
                             </div>
-                            <div class="glass-panel p-4 rounded-2xl flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-xl bg-d8-gold/15 text-d8-gold flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-car-side"></i>
+                            <div class="p-5 rounded-2xl bg-ivory border border-mist flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-navy text-champagne flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-key"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-display font-bold text-white text-sm">Flotte de Véhicules VIP</h4>
-                                    <p class="text-xs text-gray-400 mt-0.5">Berlines de fonction et hélicoptère d'agence pour les visites à Vinewood.</p>
+                                    <h4 class="font-display font-bold text-navy text-xl">Portefeuille &amp; Visites Privées</h4>
+                                    <p class="text-xs sm:text-sm text-anthracite/75 mt-1 leading-relaxed">Mise en valeur éditoriale des biens, suivi rigoureux des acquéreurs et coordination sur mesure.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Formulaire de CV -->
-                    <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-9 border border-d8-emerald/30 shadow-2xl">
-                        <h3 class="font-display text-2xl font-bold text-white mb-1">Transmettre votre Candidature</h3>
-                        <p class="text-xs text-gray-400 mb-6">Complétez votre fiche citoyen et joignez votre CV (PDF, image ou lien).</p>
+                    <!-- Formulaire de Candidature / Dossier -->
+                    <div class="lg:col-span-7 bg-ivory rounded-2xl p-6 sm:p-9 border border-mist shadow-sm">
+                        <div class="border-b border-mist pb-4 mb-6">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy">Transmettre votre Dossier</h3>
+                            <p class="text-xs sm:text-sm text-anthracite/75 mt-1">Renseignez vos coordonnées et joignez votre CV (PDF, image ou lien).</p>
+                        </div>
 
                         <form id="cv-form" onsubmit="handleCVSubmit(event)" class="space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-hud uppercase tracking-wider text-gray-400 mb-1.5">Nom & Prénom (RP) *</label>
-                                    <input type="text" id="cv-name" required placeholder="Ex: Jason Brody" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-d8-emerald outline-none text-sm text-white">
+                                    <label for="cv-name" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Nom &amp; Prénom *</label>
+                                    <input type="text" id="cv-name" required placeholder="Ex: Jason Brody" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-hud uppercase tracking-wider text-gray-400 mb-1.5">Téléphone IG / Discord *</label>
-                                    <input type="text" id="cv-contact" required placeholder="Ex: 555-4812 / jason#0001" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-d8-emerald outline-none text-sm text-white">
+                                    <label for="cv-contact" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Téléphone / Contact *</label>
+                                    <input type="text" id="cv-contact" required placeholder="Ex: 555-4812 / jason#0001" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-hud uppercase tracking-wider text-gray-400 mb-1.5">Poste ou type de demande *</label>
-                                    <select id="cv-role" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-d8-emerald outline-none text-sm text-white">
+                                    <label for="cv-role" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Poste ou type de demande *</label>
+                                    <select id="cv-role" required class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy">
                                         <option value="Agent Immobilier Junior">Agent Immobilier Junior</option>
-                                        <option value="Conseiller Luxe & Villas">Conseiller Luxe & Villas</option>
+                                        <option value="Conseiller Luxe & Villas">Conseiller Luxe &amp; Villas</option>
                                         <option value="Chargé de Communication">Chargé de Communication</option>
                                         <option value="Secrétaire / Accueil">Secrétaire / Accueil</option>
                                         <option value="Collaboration / Projet">Collaboration / Projet</option>
@@ -530,39 +570,39 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-hud uppercase tracking-wider text-gray-400 mb-1.5">Disponibilités en ville *</label>
-                                    <input type="text" id="cv-availability" required placeholder="Ex: Soirs 19h-00h & Week-end" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-d8-emerald outline-none text-sm text-white">
+                                    <label for="cv-availability" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Disponibilités *</label>
+                                    <input type="text" id="cv-availability" required placeholder="Ex: Soirs 19h-00h &amp; Week-end" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy">
                                 </div>
                             </div>
 
-                            <!-- Upload CV ou Lien -->
-                            <div class="p-4 rounded-2xl bg-obsidian/80 border border-dashed border-d8-emerald/40">
-                                <label class="block text-xs font-hud uppercase tracking-wider text-d8-emerald mb-2">
-                                    <i class="fa-solid fa-file-arrow-up mr-1"></i> Curriculum Vitae (Fichier ou Lien Portfolio)
+                            <!-- Pièce jointe CV -->
+                            <div class="p-4 rounded-xl bg-white border border-dashed border-champagne/80">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-2.5">
+                                    <i class="fa-solid fa-file-arrow-up text-champagne mr-1.5"></i> Curriculum Vitae (Fichier ou Lien Portfolio)
                                 </label>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surfaceLight hover:bg-white/10 border border-white/10 cursor-pointer text-xs font-medium text-gray-200 transition-all">
-                                        <i class="fa-solid fa-paperclip text-d8-gold"></i>
+                                    <label for="cv-file" class="flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-ivory hover:bg-mist/70 border border-mist text-xs font-semibold text-navy transition-colors">
+                                        <i class="fa-solid fa-paperclip text-champagne"></i>
                                         <span id="cv-file-label" class="truncate">Choisir un fichier (PDF/IMG)</span>
                                         <input type="file" id="cv-file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" class="hidden" onchange="updateFileLabel(this)">
                                     </label>
-                                    <input type="url" id="cv-link" placeholder="Ou lien Google Docs / Imgur..." class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-white/10 focus:border-d8-emerald outline-none text-xs text-white">
+                                    <input type="url" id="cv-link" aria-label="Lien vers le CV ou portfolio" placeholder="Ou lien Google Docs / portfolio..." class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-xs text-navy">
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-hud uppercase tracking-wider text-gray-400 mb-1.5">Motivations & Expérience RP *</label>
-                                <textarea id="cv-motivation" rows="3" required placeholder="Décrivez votre parcours à Los Santos et vos atouts pour le poste..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-d8-emerald outline-none text-sm text-white"></textarea>
+                                <label for="cv-motivation" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Motivations &amp; Expérience *</label>
+                                <textarea id="cv-motivation" rows="3" required placeholder="Présentez votre parcours, vos disponibilités et votre motivation..." class="w-full px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy"></textarea>
                             </div>
 
                             <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                                <button type="submit" onmouseenter="playSound('hover')" class="flex-1 py-3.5 px-6 rounded-xl bg-d8-emerald hover:bg-emerald-400 text-obsidian font-hud font-bold text-sm uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-paper-plane"></i>
+                                <button type="submit" onmouseenter="playSound('hover')" class="flex-1 min-h-[48px] py-3.5 px-6 rounded-xl bg-navy hover:bg-navyLight text-ivory font-bold text-xs sm:text-sm uppercase tracking-wider shadow transition-colors flex items-center justify-center gap-2.5">
+                                    <i class="fa-solid fa-paper-plane text-champagne"></i>
                                     <span>Envoyer mon CV</span>
                                 </button>
-                                <button type="button" onclick="copyFormattedCVFromForm()" onmouseenter="playSound('hover')" class="py-3.5 px-5 rounded-xl bg-surfaceLight hover:bg-white/10 border border-white/15 text-gray-200 font-hud font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
-                                    <i class="fa-brands fa-discord text-indigo-400 text-base"></i>
-                                    <span>Copier Ticket Discord</span>
+                                <button type="button" onclick="copyFormattedCVFromForm()" onmouseenter="playSound('hover')" class="min-h-[48px] py-3.5 px-5 rounded-xl bg-white hover:bg-mist/60 border border-mist text-navy font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-copy text-champagne"></i>
+                                    <span>Copier Ticket</span>
                                 </button>
                             </div>
                         </form>
@@ -572,82 +612,81 @@
         </section>
     </main>
 
-    
-
-    <!-- FOOTER -->
-    <footer class="border-t border-white/10 py-10 mt-12 text-center sm:text-left">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-            <div class="flex items-center gap-2.5">
-                <span class="font-hud font-bold text-base text-white">DYNASTY <span class="text-d8-emerald">8</span> IMMO</span>
-                <span>• Réseau Immobilier Officiel San Andreas</span>
+    <!-- ========================================== -->
+    <!-- PIED DE PAGE ÉDITORIAL                     -->
+    <!-- ========================================== -->
+    <footer class="bg-navy text-ivory/80 border-t border-champagne/25 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <span class="font-display font-bold text-2xl text-ivory">Dinasty <span class="text-champagne">8</span> IMMO</span>
+                <span class="text-ivory/50">&bull;</span>
+                <span>Maison Immobilière &amp; Propriétés d'Exception</span>
             </div>
-            <p>Architecture autonome 0€ d'hébergement • Prêt pour Netlify / GitHub Pages</p>
+            <p class="font-mono text-[11px] text-ivory/55">Catalogue &amp; Candidatures Synchronisés</p>
         </div>
     </footer>
 
     <!-- ========================================== -->
-    <!-- MODALE DÉTAIL PROPRIÉTÉ + SIMULATEUR PRÊT  -->
+    <!-- MODALE DÉTAIL PROPRIÉTÉ + GALERIE          -->
     <!-- ========================================== -->
-    <div id="property-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-        <div class="glass-panel rounded-3xl max-w-4xl w-full overflow-hidden border border-d8-emerald/40 shadow-2xl my-auto">
-            
+    <div id="property-modal" role="dialog" aria-modal="true" aria-label="Fiche du bien" class="fixed inset-0 z-50 hidden bg-navy/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white text-anthracite rounded-2xl max-w-4xl w-full overflow-hidden border border-mist shadow-2xl my-auto">
+
             <div class="grid grid-cols-1 lg:grid-cols-12">
                 <!-- Colonne Gauche : Galerie Multi-Photos -->
-                <div class="lg:col-span-6 bg-obsidian flex flex-col justify-between relative">
-                    <div class="relative h-64 sm:h-80 lg:h-full min-h-[260px]">
+                <div class="lg:col-span-6 bg-navy flex flex-col justify-between relative">
+                    <div class="relative h-64 sm:h-80 lg:h-full min-h-[290px]">
                         <img id="modal-main-img" src="" alt="Bien" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-black/40"></div>
-                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/35"></div>
+
                         <div id="modal-status-badge" class="absolute top-4 left-4"></div>
 
                         <!-- Miniatures Galerie -->
-                        <div id="modal-thumbnails" class="absolute bottom-3 left-3 right-3 flex gap-2 overflow-x-auto pb-1">
-                            <!-- Généré en JS -->
-                        </div>
+                        <div id="modal-thumbnails" class="absolute bottom-3 left-3 right-3 flex gap-2 overflow-x-auto pb-1"></div>
                     </div>
                 </div>
 
-                <!-- Colonne Droite : Infos + Simulateur de Prêt -->
-                <div class="lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between max-h-[88vh] overflow-y-auto">
+                <!-- Colonne Droite : Fiche Détaillée -->
+                <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between max-h-[88vh] overflow-y-auto bg-white">
                     <div>
                         <div class="flex justify-between items-start gap-3">
                             <div>
-                                <p id="modal-district" class="text-xs font-hud font-bold uppercase tracking-widest text-d8-emerald"></p>
-                                <h3 id="modal-title" class="font-display text-2xl font-bold text-white mt-0.5"></h3>
+                                <p id="modal-district" class="text-xs font-mono font-semibold uppercase tracking-widest text-champagne"></p>
+                                <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-navy mt-0.5 leading-tight"></h3>
                             </div>
-                            <button onclick="closePropertyModal()" class="w-9 h-9 rounded-xl bg-surfaceLight hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center shrink-0">
+                            <button onclick="closePropertyModal()" aria-label="Fermer la fiche" class="w-11 h-11 rounded-xl bg-ivory hover:bg-mist text-navy flex items-center justify-center shrink-0 border border-mist">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
 
-                        <div class="mt-3 flex items-baseline gap-3">
-                            <span id="modal-price" class="font-hud text-3xl font-bold text-d8-gold"></span>
-                            <span id="modal-price-label" class="text-xs text-gray-400 font-hud uppercase">Prix Net Agence</span>
+                        <div class="mt-4 pb-4 border-b border-mist flex items-baseline gap-3">
+                            <span id="modal-price" class="font-display text-3xl sm:text-4xl font-bold text-navy"></span>
+                            <span id="modal-price-label" class="text-xs text-anthracite/70 font-semibold uppercase tracking-wider">Prix Net Agence</span>
                         </div>
 
-                        <!-- Caractéristiques rapides -->
-                        <div class="grid grid-cols-3 gap-2.5 my-4 text-center">
-                            <div class="p-2.5 rounded-xl bg-surfaceLight border border-white/5">
-                                <span class="text-[10px] font-hud uppercase text-gray-400 block">Chambres</span>
-                                <span id="modal-rooms" class="font-hud font-bold text-white text-base"></span>
+                        <!-- Caractéristiques Clés -->
+                        <div class="grid grid-cols-3 gap-2.5 my-5 text-center">
+                            <div class="p-3 rounded-xl bg-ivory border border-mist">
+                                <span class="text-[11px] font-semibold uppercase text-anthracite/70 block">Chambres</span>
+                                <span id="modal-rooms" class="font-bold text-navy text-base mt-0.5 block"></span>
                             </div>
-                            <div class="p-2.5 rounded-xl bg-surfaceLight border border-white/5">
-                                <span class="text-[10px] font-hud uppercase text-gray-400 block">Garage</span>
-                                <span id="modal-garage" class="font-hud font-bold text-white text-base"></span>
+                            <div class="p-3 rounded-xl bg-ivory border border-mist">
+                                <span class="text-[11px] font-semibold uppercase text-anthracite/70 block">Garage</span>
+                                <span id="modal-garage" class="font-bold text-navy text-base mt-0.5 block"></span>
                             </div>
-                            <div class="p-2.5 rounded-xl bg-surfaceLight border border-white/5">
-                                <span class="text-[10px] font-hud uppercase text-gray-400 block">Réf. GPS</span>
-                                <span id="modal-ref" class="font-hud font-bold text-d8-emerald text-base"></span>
+                            <div class="p-3 rounded-xl bg-ivory border border-mist">
+                                <span class="text-[11px] font-semibold uppercase text-anthracite/70 block">Référence</span>
+                                <span id="modal-ref" class="font-mono font-bold text-champagne text-base mt-0.5 block"></span>
                             </div>
                         </div>
 
-                        <p id="modal-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5"></p>
+                        <p id="modal-desc" class="text-sm text-anthracite/85 leading-relaxed mb-6"></p>
                     </div>
 
                     <!-- Bouton Action RDV -->
-                    <button onclick="copyAppointmentMessage()" onmouseenter="playSound('hover')" class="w-full py-3.5 px-5 rounded-xl bg-d8-emerald hover:bg-emerald-400 text-obsidian font-hud font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-discord text-base"></i>
-                        <span>Copier Fiche RDV Discord / SMS</span>
+                    <button onclick="copyAppointmentMessage()" onmouseenter="playSound('hover')" class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-navy hover:bg-navyLight text-ivory font-bold text-xs sm:text-sm uppercase tracking-wider shadow transition-colors flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-clipboard-check text-champagne text-base"></i>
+                        <span>Copier la Fiche de Demande / Visite</span>
                     </button>
                 </div>
             </div>
@@ -655,10 +694,10 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- JAVASCRIPT : AUDIO, RADAR, CATALOGUE, CV   -->
+    <!-- JAVASCRIPT : CATALOGUE, CARTE, MODALE, CV  -->
     <!-- ========================================== -->
     <script>
-        // --- 1. SYNTHÉTISEUR AUDIO WEB API (EFFETS SONORES SUBTILS) ---
+        // --- 1. AUDIO D'INTERFACE SUBTIL ---
         let audioEnabled = true;
         let audioCtx = null;
 
@@ -686,7 +725,7 @@
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(520, now);
                     osc.frequency.exponentialRampToValueAtTime(680, now + 0.04);
-                    gain.gain.setValueAtTime(0.025, now);
+                    gain.gain.setValueAtTime(0.018, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
                     osc.start(now);
                     osc.stop(now + 0.045);
@@ -694,23 +733,21 @@
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(340, now);
                     osc.frequency.exponentialRampToValueAtTime(180, now + 0.08);
-                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.setValueAtTime(0.045, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
                     osc.start(now);
                     osc.stop(now + 0.085);
                 } else if (type === 'success') {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, now); // Do5
-                    osc.frequency.setValueAtTime(659.25, now + 0.08); // Mi5
-                    osc.frequency.setValueAtTime(783.99, now + 0.16); // Sol5
-                    gain.gain.setValueAtTime(0.06, now);
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.045, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
                     osc.start(now);
                     osc.stop(now + 0.32);
                 }
-            } catch (e) {
-                // Ignore si bloqué par navigateur avant interaction
-            }
+            } catch (e) {}
         }
 
         function toggleAudio() {
@@ -719,51 +756,51 @@
             const btn = document.getElementById('audio-toggle-btn');
             if (audioEnabled) {
                 icon.className = 'fa-solid fa-volume-high text-sm';
-                btn.classList.add('text-d8-emerald');
-                btn.classList.remove('text-gray-500');
+                btn.classList.add('text-champagne');
+                btn.classList.remove('text-ivory/45');
                 playSound('click');
-                showToast('Effets sonores HUD activés', 'info');
+                showToast('Effets sonores activés', 'info');
             } else {
                 icon.className = 'fa-solid fa-volume-xmark text-sm';
-                btn.classList.remove('text-d8-emerald');
-                btn.classList.add('text-gray-500');
+                btn.classList.remove('text-champagne');
+                btn.classList.add('text-ivory/45');
                 showToast('Effets sonores coupés', 'info');
             }
         }
 
-        // --- 2. DONNÉES DES QUARTIERS (RADAR LOS SANTOS) ---
+        // --- 2. DONNÉES DES SECTEURS ---
         const DISTRICTS_INFO = {
             'Tous': {
                 tier: 'Île Complète',
-                desc: 'Vue d\'ensemble du portefeuille immobilier Dynasty 8 sur l\'ensemble de San Andreas. Sélectionnez un point sur le radar ou un secteur pour filtrer.',
+                desc: 'Vue d\'ensemble du portefeuille immobilier Dinasty 8. Sélectionnez un repère sur la carte ou un secteur ci-dessous pour filtrer les biens.',
             },
             'Vinewood Hills': {
-                tier: 'Prestige Ultra-Luxe',
-                desc: 'Les hauteurs les plus exclusives de Los Santos. Villas d\'architecte, piscines à débordement, héliports privés et sécurité maximale.',
+                tier: 'Prestige & Vue',
+                desc: 'Propriétés sur les hauteurs offrant panoramas dégagés, volumes généreux, espaces extérieurs soignés et prestations haut de gamme.',
             },
             'Rockford Hills': {
-                tier: 'Quartier Huppé',
-                desc: 'Architecture classique, avenues bordées de palmiers et résidences sécurisées à proximité immédiate des boutiques de luxe.',
+                tier: 'Résidentiel Prisé',
+                desc: 'Résidences soignées dans un environnement calme et recherché, à proximité des axes principaux et commodités.',
             },
             'Vespucci Canals': {
                 tier: 'Bord de Mer & Canaux',
-                desc: 'Maisons contemporaines les pieds dans l\'eau avec pontons privés, idéales pour un style de vie moderne et balnéaire.',
+                desc: 'Maisons contemporaines proches du littoral et des canaux, pensées pour un cadre de vie lumineux et balnéaire.',
             },
             'Del Perro': {
-                tier: 'Front de Mer VIP',
-                desc: 'Appartements et penthouses avec vue directe sur l\'océan Pacifique et le célèbre Pier de Del Perro.',
+                tier: 'Front de Mer',
+                desc: 'Appartements et résidences situés à proximité de la côte, alliant confort moderne et accès rapide au front de mer.',
             },
             'Mirror Park': {
                 tier: 'Résidentiel Moderne',
-                desc: 'Quartier pavillonnaire prisé autour du lac, offrant calme, jardins privés et grands garages.',
+                desc: 'Quartier résidentiel équilibré autour d\'un cadre verdoyant, apprécié pour sa tranquillité et ses espaces de stationnement.',
             },
             'Sandy Shores': {
-                tier: 'Blaine County / Désert',
-                desc: 'Propriétés spacieuses, hangars et ranchs au bord d\'Alamo Sea avec grand espace de stockage.',
+                tier: 'Grands Espaces',
+                desc: 'Propriétés spacieuses avec terrains ou hangars adaptés aux besoins de stockage, d\'activité ou de stationnement.',
             },
             'Paleto Bay': {
-                tier: 'Côte Nord / Mont Chiliad',
-                desc: 'Maisons de charme au pied du Mont Chiliad entre forêt et océan, parfaites pour la tranquillité.',
+                tier: 'Côte & Nature',
+                desc: 'Biens situés dans un secteur paisible entre nature et littoral, idéaux pour la quiétude et les grands espaces.',
             }
         };
 
@@ -777,12 +814,13 @@
                 price: 4850000,
                 rooms: 6,
                 garage: 10,
+                featured: true,
                 images: [
                     'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80',
                     'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80',
                     'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80'
                 ],
-                description: 'Chef-d\'œuvre architectural dominant tout Los Santos. Piscine à débordement chauffée, salle de cinéma privée, cave à vin blindée, héliport sur le toit et garage souterrain 10 places.'
+                description: 'Résidence d\'architecte offrant une vue panoramique, piscine extérieure, espace réception, prestations soignées et grand stationnement.'
             },
             {
                 id: 'D8-102',
@@ -796,7 +834,7 @@
                     'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80',
                     'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80'
                 ],
-                description: 'Résidence contemporaine située directement sur les canaux de Vespucci avec accès ponton pour jet-ski ou bateau. Grandes baies vitrées, terrasse lounge et garage 6 véhicules.'
+                description: 'Maison contemporaine à proximité des canaux avec larges ouvertures, terrasse aménagée et espace de stationnement pour plusieurs véhicules.'
             },
             {
                 id: 'D8-103',
@@ -810,7 +848,7 @@
                     'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
                     'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80'
                 ],
-                description: 'Appartement de standing en front de mer avec ascenseur privé, vue imprenable sur le coucher de soleil, domotique complète et accès direct au parking souterrain sécurisé.'
+                description: 'Appartement lumineux proche du front de mer offrant de beaux volumes, finitions contemporaines et accès parking sécurisé.'
             },
             {
                 id: 'D8-104',
@@ -823,7 +861,7 @@
                 images: [
                     'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'
                 ],
-                description: 'Somptueuse demeure de prestige avec cour intérieure privée, portail automatique blindé, piscine olympique et finitions en marbre.'
+                description: 'Propriété de caractère avec cour intérieure, piscine, espaces de réception et stationnement spacieux.'
             },
             {
                 id: 'D8-105',
@@ -836,7 +874,7 @@
                 images: [
                     'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80'
                 ],
-                description: 'Maison familiale lumineuse face au lac de Mirror Park. Jardin clôturé, cuisine américaine équipée, coffre-fort intégré et garage 4 places.'
+                description: 'Maison fonctionnelle et lumineuse avec jardin clos, pièce de vie conviviale et garage multi-places.'
             },
             {
                 id: 'D8-106',
@@ -849,7 +887,7 @@
                 images: [
                     'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80'
                 ],
-                description: 'Refuge paisible au nord de San Andreas entre forêt et océan. Grand terrain extérieur idéal pour stationner véhicules tout-terrain et remorques.'
+                description: 'Maison calme dans un cadre naturel, dotée d\'un terrain dégagé et d\'un espace extérieur pratique pour le stationnement.'
             },
             {
                 id: 'D8-107',
@@ -862,41 +900,46 @@
                 images: [
                     'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80'
                 ],
-                description: 'Propriété stratégique à Blaine County comprenant une habitation rénovée et un vaste hangar sécurisé pouvant accueillir jusqu\'à 8 véhicules.'
+                description: 'Ensemble immobilier combinant habitation et vaste espace couvert idéal pour le rangement ou le stationnement.'
             }
         ];
 
-        const DEFAULT_CANDIDATES = [
-            {
-                id: 'CV-01',
-                name: 'Lucas Mercer',
-                contact: '555-9042 / lucas.m#1842',
-                role: 'Conseiller Luxe & Villas',
-                availability: 'Tous les soirs 18h - 01h',
-                cvAttachment: 'CV_Lucas_Mercer.pdf',
-                motivation: 'Ancien gestionnaire de concession automobile à Los Santos, je maîtrise parfaitement la négociation haut de gamme et souhaite rejoindre Dynasty 8.',
-                status: 'Entretien',
-                date: 'Aujourd\'hui'
-            }
-        ];
-
-        // --- 4. ÉTAT & PERSISTANCE LOCALSTORAGE ---
-        const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+        // --- 4. ÉTAT & CHARGEMENT ---
+        const store = {
+            get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+            set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+        };
         let properties = [];
         let candidates = [];
-        let settings = { githubRepo: '', githubToken: '', discordWebhook: '', mapImage: 'carte-gta5.jpg', agencyContact: 'Direction Dynasty 8 (Discord / 555-DYNASTY)' };
+        let settings = {
+            githubRepo: '',
+            githubToken: '',
+            discordWebhook: '',
+            mapImage: 'carte-gta5.jpg',
+            agencyContact: 'Direction Dinasty 8 Immo'
+        };
         let selectedDistrict = 'Tous';
         let activeModalProperty = null;
-        let isAdminAuthenticated = false;
+        let localMapData = null;
+        let modalOpener = null;
+        let discordStatus = null;
 
         window.addEventListener('DOMContentLoaded', async () => {
             try {
                 const d = await (await fetch('catalogue.json', { cache: 'no-store' })).json();
                 properties = Array.isArray(d.properties) ? d.properties : [...DEFAULT_PROPERTIES];
                 if (d.settings) Object.assign(settings, d.settings);
-            } catch { properties = [...DEFAULT_PROPERTIES]; }
-            updateGlobalStats(); setMapImages(); renderDistrictPills(); selectDistrict('Tous', false); setupScrollReveal();
-            if (location.hash.startsWith('#bien-')) openPropertyModal(decodeURIComponent(location.hash.slice(6)));
+            } catch {
+                properties = [...DEFAULT_PROPERTIES];
+            }
+            updateGlobalStats();
+            setMapImages();
+            renderDistrictPills();
+            selectDistrict('Tous', false);
+            setupScrollReveal();
+            if (location.hash.startsWith('#bien-')) {
+                openPropertyModal(decodeURIComponent(location.hash.slice(6)));
+            }
         });
 
         function loadData() {
@@ -904,7 +947,7 @@
             const c = store.get('d8_v2_candidates');
             const s = store.get('d8_v2_settings');
             properties = p ? JSON.parse(p) : [...DEFAULT_PROPERTIES];
-            candidates = c ? JSON.parse(c) : [...DEFAULT_CANDIDATES];
+            candidates = c ? JSON.parse(c) : [];
             if (s) settings = Object.assign(settings, JSON.parse(s));
             updateGlobalStats();
         }
@@ -930,12 +973,16 @@
             return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(val);
         }
 
-        // --- 5. LOGIQUE CARTE RADAR INTERACTIVE ---
+        function priceLabel(p) {
+            return formatUSD(p.price) + (p.type === 'LOCATION' ? ' / ' + (p.rentPeriod || 'semaine') : '');
+        }
+
+        // --- 5. LOGIQUE CARTE DES SECTEURS ---
         function renderDistrictPills() {
             const container = document.getElementById('district-quick-pills');
             const districts = Object.keys(DISTRICTS_INFO);
             container.innerHTML = districts.map(d => `
-                <button onclick="selectDistrict('${d}')" data-district-pill="${d}" class="px-3 py-1.5 rounded-lg text-xs font-hud font-bold uppercase tracking-wider border transition-all ${d === selectedDistrict ? 'bg-d8-emerald text-obsidian border-d8-emerald' : 'bg-surfaceLight text-gray-300 border-white/10 hover:border-d8-emerald/50'}">
+                <button onclick="selectDistrict('${d}')" data-district-pill="${d}" class="min-h-[38px] px-3.5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider border transition-colors ${d === selectedDistrict ? 'bg-navy text-champagne border-navy' : 'bg-ivory text-anthracite border-mist hover:border-champagne'}">
                     ${d}
                 </button>
             `).join('');
@@ -945,33 +992,18 @@
             if (playAudio) playSound('click');
             selectedDistrict = district;
 
-            // Mise à jour des pins SVG sur le radar
-            Object.keys(DISTRICTS_INFO).forEach(d => {
-                const pin = document.getElementById(`pin-${d}`);
-                if (pin) {
-                    if (d === district) {
-                        pin.setAttribute('fill', '#F59E0B');
-                        pin.setAttribute('r', '10');
-                    } else {
-                        pin.setAttribute('fill', d === 'Vinewood Hills' ? '#F59E0B' : '#10B981');
-                        pin.setAttribute('r', d === 'Vinewood Hills' ? '8' : '7');
-                    }
-                }
-            });
-
             renderDistrictPills();
 
-            // Mise à jour panneau télémétrie
             const info = DISTRICTS_INFO[district] || DISTRICTS_INFO['Tous'];
             document.getElementById('district-panel-title').textContent = district === 'Tous' ? 'Tous les quartiers' : district;
             document.getElementById('district-panel-tier').textContent = info.tier;
             document.getElementById('district-panel-desc').textContent = info.desc;
-            document.getElementById('active-district-label').textContent = district === 'Tous' ? 'San Andreas' : district;
+            document.getElementById('active-district-label').textContent = district === 'Tous' ? 'Los Santos' : district;
 
             const zoneProps = district === 'Tous' ? properties : properties.filter(p => p.district === district);
             document.getElementById('district-stat-count').textContent = zoneProps.length;
-            
-            const avgPrice = zoneProps.length > 0 
+
+            const avgPrice = zoneProps.length > 0
                 ? Math.round(zoneProps.reduce((sum, item) => sum + item.price, 0) / zoneProps.length)
                 : 0;
             document.getElementById('district-stat-avg').textContent = formatUSD(avgPrice);
@@ -979,24 +1011,56 @@
             filterProperties();
         }
 
-        // --- 6. CATALOGUE & BADGES ANIMÉS ---
+        function setMapImages() {
+            const name = settings.mapImage || 'carte-gta5.jpg';
+            const first = localMapData || name;
+            const i = document.getElementById('map-img');
+            if (!i) return;
+            let retried = false;
+            i.onerror = () => {
+                if (!retried && settings.githubRepo && !/^(https?:|data:)/.test(first)) {
+                    retried = true;
+                    i.src = `https://raw.githubusercontent.com/${settings.githubRepo}/HEAD/${name}`;
+                    return;
+                }
+                i.classList.add('hidden');
+                document.getElementById('map-empty')?.classList.remove('hidden');
+            };
+            i.onload = () => {
+                i.classList.remove('hidden');
+                document.getElementById('map-empty')?.classList.add('hidden');
+            };
+            i.src = first;
+        }
+
+        function renderMapPins(list) {
+            const box = document.getElementById('map-pins');
+            if (!box) return;
+            box.innerHTML = list.filter(p => typeof p.x === 'number' && typeof p.y === 'number' && (p.status !== 'VENDU' || document.getElementById('map-show-sold')?.checked)).map(p => {
+                const c = p.status === 'VENDU' ? '#DC2626' : p.status === 'EXCLUSIVITÉ' ? '#C6A66B' : '#059669';
+                const t = `${p.title} — ${priceLabel(p)}`.replace(/"/g, '&quot;');
+                return `<button onclick="openPropertyModal('${p.id}')" onmouseenter="playSound('hover')" title="${t}" aria-label="${t}" class="group absolute w-11 h-11 -ml-[22px] -mt-[22px] flex items-center justify-center" style="left:${p.x}%;top:${p.y}%"><span class="relative pin-halo block w-5 h-5 rounded-full border-2 border-navy transition-transform group-hover:scale-125 group-focus-visible:scale-125" style="background:${c};color:${c};box-shadow:0 0 0 3px rgba(248,247,244,0.9)"></span></button>`;
+            }).join('');
+        }
+
+        // --- 6. CATALOGUE & BADGES ---
         function getStatusBadgeHTML(status) {
             if (status === 'NOUVEAU') {
-                return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-d8-emerald text-obsidian font-hud font-bold text-xs uppercase tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.6)]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-obsidian animate-ping"></span> NOUVEAU
+                return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-navy text-champagne font-bold text-[11px] uppercase tracking-wider border border-champagne/45 shadow">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span> NOUVEAU
                 </span>`;
             }
             if (status === 'EXCLUSIVITÉ') {
-                return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg badge-shimmer text-obsidian font-hud font-bold text-xs uppercase tracking-wider shadow-lg">
+                return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg badge-shimmer text-navy font-bold text-[11px] uppercase tracking-wider shadow">
                     <i class="fa-solid fa-crown"></i> EXCLUSIVITÉ
                 </span>`;
             }
             if (status === 'VENDU') {
-                return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-600/95 text-white font-hud font-bold text-xs uppercase tracking-widest border border-red-400/50 shadow-lg">
-                    <i class="fa-solid fa-ban"></i> VENDU
+                return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-700 text-white font-bold text-[11px] uppercase tracking-widest shadow">
+                    <i class="fa-solid fa-check"></i> VENDU
                 </span>`;
             }
-            return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surfaceLight/90 backdrop-blur-md text-gray-200 font-hud font-bold text-xs uppercase tracking-wider border border-white/15">
+            return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/95 text-navy font-semibold text-[11px] uppercase tracking-wider border border-mist shadow-sm">
                 DISPONIBLE
             </span>`;
         }
@@ -1011,10 +1075,10 @@
             let list = properties.filter(p => {
                 const matchDistrict = selectedDistrict === 'Tous' || p.district === selectedDistrict;
                 const matchQuery = p.title.toLowerCase().includes(query) || p.district.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
-                const matchStatus = statusFilter === 'ALL' 
-                    ? true 
-                    : statusFilter === 'DISPONIBLE' 
-                        ? p.status !== 'VENDU' 
+                const matchStatus = statusFilter === 'ALL'
+                    ? true
+                    : statusFilter === 'DISPONIBLE'
+                        ? p.status !== 'VENDU'
                         : p.status === statusFilter;
                 const matchBudget = budget === 'ALL' || (budget === 'MAX' ? p.price > 2000000 : p.price <= Number(budget));
                 const matchType = type === 'ALL' || (p.type || 'ACHAT') === type;
@@ -1036,6 +1100,22 @@
             selectDistrict('Tous');
         }
 
+        function renderHeroFeatured() {
+            const card = document.getElementById('hero-card');
+            if (!card) return;
+            const p = properties.find(x => x.featured && x.status !== 'VENDU') || properties.find(x => x.status !== 'VENDU');
+            card.parentElement.classList.toggle('hidden', !p);
+            if (!p) return;
+            card.onclick = () => openPropertyModal(p.id);
+            document.getElementById('hero-img').src = (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80';
+            document.getElementById('hero-district').textContent = p.district;
+            document.getElementById('hero-title').textContent = p.title;
+            document.getElementById('hero-price').textContent = priceLabel(p);
+            document.getElementById('hero-rooms').textContent = `${p.rooms} chambres`;
+            document.getElementById('hero-garage').textContent = `Garage ${p.garage} places`;
+            document.getElementById('hero-type').textContent = p.type === 'LOCATION' ? 'Location' : 'Achat';
+        }
+
         function renderProperties(list) {
             renderMapPins(list);
             const grid = document.getElementById('properties-grid');
@@ -1054,57 +1134,60 @@
                 const coverImg = (prop.images && prop.images[0]) ? prop.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80';
 
                 return `
-                <article onmouseenter="playSound('hover')" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group ${isSold ? 'opacity-75' : ''}">
+                <article onmouseenter="playSound('hover')" class="atelier-card rounded-2xl overflow-hidden flex flex-col justify-between group ${isSold ? 'opacity-75' : ''}">
                     <div>
-                        <div class="relative h-56 overflow-hidden bg-obsidian">
-                            <img src="${coverImg}" alt="${prop.title}" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isSold ? 'grayscale' : ''}">
-                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-black/30"></div>
-                            
+                        <div class="relative aspect-[16/10] overflow-hidden bg-navy">
+                            <img src="${coverImg}" loading="lazy" alt="${prop.title}" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${isSold ? 'grayscale' : ''}">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/25"></div>
+
                             <div class="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-center">
                                 ${getStatusBadgeHTML(prop.status)}
-                                <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md text-[11px] font-hud font-bold text-gray-300 border border-white/10">
+                                <span class="px-2.5 py-1 rounded-lg bg-navy/85 font-mono text-[11px] font-medium text-ivory/90 border border-white/15">
                                     ${prop.id}
                                 </span>
                             </div>
 
                             ${isSold ? `
                             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <div class="px-6 py-2 border-4 border-red-500 text-red-500 font-hud font-bold text-3xl uppercase tracking-widest -rotate-12 bg-obsidian/75 rounded-xl shadow-2xl">
+                                <div class="px-6 py-2 border-2 border-red-500 text-red-100 font-display font-bold text-2xl uppercase tracking-widest -rotate-6 bg-navy/85 rounded-xl shadow-xl">
                                     VENDU
                                 </div>
                             </div>` : ''}
 
                             <div class="absolute bottom-3 left-4 right-4 flex justify-between items-end">
-                                <div class="flex flex-col">${drop ? `<span class="text-xs font-hud text-gray-300 line-through">${formatUSD(prop.oldPrice)}</span><span class="mb-1 w-fit px-2 py-0.5 rounded bg-d8-crimson text-white text-[10px] font-hud font-bold uppercase tracking-wider">Baisse -${Math.round((1 - prop.price / prop.oldPrice) * 100)}%</span>` : ''}<span class="font-hud text-2xl font-bold ${isSold ? 'text-gray-400 line-through' : 'text-d8-gold'} drop-shadow">${priceLabel(prop)}</span></div>
-                                ${prop.images && prop.images.length > 1 ? `<span class="text-[11px] font-hud bg-obsidian/80 px-2 py-0.5 rounded text-gray-300"><i class="fa-solid fa-images text-d8-emerald mr-1"></i>${prop.images.length}</span>` : ''}
+                                <div class="flex flex-col">
+                                    ${drop ? `<span class="text-xs text-ivory/75 line-through">${formatUSD(prop.oldPrice)}</span><span class="mb-1 w-fit px-2 py-0.5 rounded bg-red-700 text-white text-[11px] font-bold uppercase tracking-wider">Baisse -${Math.round((1 - prop.price / prop.oldPrice) * 100)}%</span>` : ''}
+                                    <span class="font-display text-2xl sm:text-3xl font-bold ${isSold ? 'text-ivory/65 line-through' : 'text-champagne'}">${priceLabel(prop)}</span>
+                                </div>
+                                ${prop.images && prop.images.length > 1 ? `<span class="text-xs font-medium bg-navy/85 px-2.5 py-1 rounded-lg text-ivory border border-white/15"><i class="fa-solid fa-images text-champagne mr-1"></i>${prop.images.length}</span>` : ''}
                             </div>
                         </div>
 
                         <div class="p-6">
-                            <p class="text-xs font-hud font-bold uppercase tracking-widest text-d8-emerald flex items-center gap-1.5 mb-1">
+                            <p class="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-champagne flex items-center gap-1.5 mb-1.5">
                                 <i class="fa-solid fa-location-dot"></i> ${prop.district}
                             </p>
-                            <h3 class="font-display text-xl font-bold text-white group-hover:text-d8-emerald transition-colors line-clamp-1">${prop.title}</h3>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-2 line-clamp-2 leading-relaxed">${prop.description}</p>
+                            <h3 class="font-display text-2xl font-bold text-navy group-hover:text-navyLight transition-colors line-clamp-1">${prop.title}</h3>
+                            <p class="text-sm text-anthracite/80 mt-2 line-clamp-2 leading-relaxed">${prop.description}</p>
                         </div>
                     </div>
 
                     <div class="px-6 pb-6">
-                        <div class="flex items-center gap-3 text-xs font-hud font-bold text-gray-300 mb-4 pt-3 border-t border-white/10">
-                            <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-white/5"><i class="fa-solid fa-bed text-d8-emerald mr-1.5"></i>${prop.rooms} Chambres</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-white/5"><i class="fa-solid fa-warehouse text-d8-gold mr-1.5"></i>${prop.garage} Places</span>
+                        <div class="flex items-center justify-between gap-2 text-xs font-semibold text-anthracite mb-4 pt-3.5 border-t border-mist">
+                            <span class="px-3 py-1.5 rounded-lg bg-ivory border border-mist"><i class="fa-solid fa-bed text-champagne mr-1.5"></i>${prop.rooms} Chambres</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-ivory border border-mist"><i class="fa-solid fa-warehouse text-champagne mr-1.5"></i>${prop.garage} Places</span>
                         </div>
 
-                        <button onclick="openPropertyModal('${prop.id}')" class="w-full py-3 rounded-xl ${isSold ? 'bg-surfaceLight text-gray-400 hover:text-white' : 'bg-d8-emerald/15 hover:bg-d8-emerald text-d8-emerald hover:text-obsidian border border-d8-emerald/40'} font-hud font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2">
-                            <span>${isSold ? 'Consulter l\'archive' : 'Voir le bien'}</span>
-                            <i class="fa-solid fa-arrow-right"></i>
+                        <button onclick="openPropertyModal('${prop.id}')" class="w-full min-h-[44px] py-3 rounded-xl ${isSold ? 'bg-ivory text-anthracite hover:bg-mist border border-mist' : 'bg-navy hover:bg-navyLight text-ivory'} font-semibold text-xs uppercase tracking-[0.15em] transition-colors flex items-center justify-center gap-2">
+                            <span>${isSold ? 'Consulter l\'archive' : 'Découvrir le bien'}</span>
+                            <i class="fa-solid fa-arrow-right text-champagne"></i>
                         </button>
                     </div>
                 </article>
             `}).join('');
         }
 
-        // --- 7. MODALE DÉTAIL + GALERIE + SIMULATEUR DE PRÊT ---
+        // --- 7. MODALE DÉTAIL + GALERIE ---
         function openPropertyModal(id) {
             try { history.replaceState(null, '', '#bien-' + encodeURIComponent(id)); } catch {}
             const prop = properties.find(p => p.id === id);
@@ -1114,19 +1197,19 @@
 
             const imgs = (prop.images && prop.images.length > 0) ? prop.images : ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'];
             document.getElementById('modal-main-img').src = imgs[0];
+            document.getElementById('modal-main-img').alt = prop.title;
             document.getElementById('modal-status-badge').innerHTML = getStatusBadgeHTML(prop.status);
 
-            // Miniatures
             const thumbsContainer = document.getElementById('modal-thumbnails');
             if (imgs.length > 1) {
                 thumbsContainer.innerHTML = imgs.map((url, idx) => `
-                    <img src="${url}" onclick="switchModalImage('${url}')" class="w-14 h-10 rounded-lg object-cover border-2 ${idx === 0 ? 'border-d8-emerald' : 'border-white/30'} cursor-pointer hover:border-d8-gold transition-all">
+                    <img src="${url}" onclick="switchModalImage('${url}', this)" alt="Aperçu ${idx + 1}" class="modal-thumb w-14 h-10 rounded-lg object-cover border-2 ${idx === 0 ? 'border-champagne' : 'border-white/50'} cursor-pointer hover:border-champagne transition-all">
                 `).join('');
             } else {
                 thumbsContainer.innerHTML = '';
             }
 
-            document.getElementById('modal-district').textContent = `${prop.district} // SAN ANDREAS`;
+            document.getElementById('modal-district').textContent = `${prop.district} • Dinasty 8 IMMO`;
             document.getElementById('modal-title').textContent = prop.title;
             document.getElementById('modal-price').textContent = priceLabel(prop);
             document.getElementById('modal-price-label').textContent = prop.type === 'LOCATION' ? 'Loyer' : 'Prix Net Agence';
@@ -1135,12 +1218,22 @@
             document.getElementById('modal-ref').textContent = prop.id;
             document.getElementById('modal-desc').textContent = prop.description;
 
+            modalOpener = document.activeElement;
             document.getElementById('property-modal').classList.remove('hidden');
+            document.querySelector('#property-modal button[aria-label="Fermer la fiche"]')?.focus();
         }
 
-        function switchModalImage(url) {
+        function switchModalImage(url, thumbEl) {
             playSound('click');
             document.getElementById('modal-main-img').src = url;
+            document.querySelectorAll('.modal-thumb').forEach(el => {
+                el.classList.remove('border-champagne');
+                el.classList.add('border-white/50');
+            });
+            if (thumbEl) {
+                thumbEl.classList.remove('border-white/50');
+                thumbEl.classList.add('border-champagne');
+            }
         }
 
         function closePropertyModal() {
@@ -1148,21 +1241,22 @@
             playSound('click');
             document.getElementById('property-modal').classList.add('hidden');
             activeModalProperty = null;
+            if (modalOpener && modalOpener.focus) modalOpener.focus();
+            modalOpener = null;
         }
-
 
         function copyAppointmentMessage() {
             if (!activeModalProperty) return;
             const p = activeModalProperty;
 
-            const msg = `🏛️ **DEMANDE DE VISITE — DYNASTY 8 IMMO**\n` +
-                        `• **Réf. Bien :** \`${p.id}\` — **${p.title}**\n` +
-                        `• **Secteur :** ${p.district}\n` +
-                        `• **Type :** ${p.type === 'LOCATION' ? 'Location' : 'Achat'}\n` +
-                        `• **Prix :** ${priceLabel(p)}\n` +
-                        `• **Contact Agence :** ${settings.agencyContact}`;
+            const msg = `DEMANDE DE VISITE — Dinasty 8 IMMO\n` +
+                        `• Réf. Bien : ${p.id} — ${p.title}\n` +
+                        `• Secteur : ${p.district}\n` +
+                        `• Type : ${p.type === 'LOCATION' ? 'Location' : 'Achat'}\n` +
+                        `• Prix : ${priceLabel(p)}\n` +
+                        `• Contact Agence : ${settings.agencyContact}`;
 
-            copyText(msg, 'Fiche RDV copiée ! Collez-la sur Discord ou SMS IG.');
+            copyText(msg, 'Fiche de visite copiée dans le presse-papiers.');
         }
 
         // --- 8. RECRUTEMENT & CV ---
@@ -1170,7 +1264,7 @@
             const label = document.getElementById('cv-file-label');
             if (input.files && input.files[0]) {
                 label.textContent = input.files[0].name;
-                label.classList.add('text-d8-emerald');
+                label.classList.add('text-navy');
             }
         }
 
@@ -1196,36 +1290,49 @@
 
             if (settings.discordWebhook) {
                 const f = fileInput.files && fileInput.files[0];
-                if (f && f.size > 8 * 1024 * 1024) { showToast('Fichier trop lourd (8 Mo max).', 'error'); return; }
+                if (f && f.size > 8 * 1024 * 1024) {
+                    showToast('Fichier trop lourd (8 Mo max).', 'error');
+                    return;
+                }
                 if (!(await sendCVToDiscord(newCV, f, linkVal))) {
-                    const why = { 404: 'webhook introuvable ou supprimé', 401: 'webhook invalide', 413: 'fichier trop lourd', 429: 'trop de demandes, réessaie dans une minute', 'réseau': 'connexion bloquée ou lien webhook incorrect' }[discordStatus] || 'erreur Discord';
-                    showToast(`Envoi impossible (${discordStatus} : ${why}). Utilise « Copier Ticket Discord » et envoie-le à la direction.`, 'error');
+                    const why = {
+                        404: 'webhook introuvable ou supprimé',
+                        401: 'webhook invalide',
+                        413: 'fichier trop lourd',
+                        429: 'trop de demandes, réessayez dans une minute',
+                        'réseau': 'connexion bloquée ou lien webhook incorrect'
+                    }[discordStatus] || 'erreur d\'envoi';
+                    showToast(`Envoi impossible (${discordStatus} : ${why}). Utilisez « Copier Ticket » pour transmettre votre dossier.`, 'error');
                     return;
                 }
             }
+
             candidates.unshift(newCV);
             saveData();
             e.target.reset();
             document.getElementById('cv-file-label').textContent = 'Choisir un fichier (PDF/IMG)';
             playSound('success');
-            showToast(settings.discordWebhook ? 'Candidature envoyée à la direction !' : 'Pense à copier le ticket Discord et à l\'envoyer à la direction.', 'success');
+            showToast(settings.discordWebhook ? 'Candidature envoyée à la direction !' : 'Dossier enregistré. Pensez à copier le ticket pour le transmettre.', 'success');
         }
-
-        let discordStatus = null;
 
         async function sendCVToDiscord(cv, file, link) {
             const btn = document.querySelector('#cv-form button[type="submit"]');
             if (btn) btn.disabled = true;
             try {
                 const clip = (t, n) => String(t).slice(0, n);
-                const content = `📄 **CANDIDATURE DYNASTY 8 IMMO**\n👤 **Citoyen :** ${clip(cv.name, 100)}\n📞 **Contact :** ${clip(cv.contact, 100)}\n💼 **Poste :** ${cv.role}\n🕒 **Dispos :** ${clip(cv.availability, 150)}\n🔗 **CV :** ${link ? clip(link, 300) : (file ? 'Fichier joint' : 'Aucun')}\n📝 **Motivations :**\n${clip(cv.motivation, 1000)}`;
+                const content = `CANDIDATURE Dinasty 8 IMMO\nNom : ${clip(cv.name, 100)}\nContact : ${clip(cv.contact, 100)}\nPoste / Demande : ${cv.role}\nDisponibilités : ${clip(cv.availability, 150)}\nCV : ${link ? clip(link, 300) : (file ? 'Fichier joint' : 'Aucun')}\nMotivations :\n${clip(cv.motivation, 1000)}`;
                 const fd = new FormData();
                 fd.append('payload_json', JSON.stringify({ content, allowed_mentions: { parse: [] } }));
                 if (file) fd.append('files[0]', file, file.name);
                 const r = await fetch(settings.discordWebhook, { method: 'POST', body: fd });
                 discordStatus = r.status;
                 return r.ok;
-            } catch { discordStatus = 'réseau'; return false; } finally { if (btn) btn.disabled = false; }
+            } catch {
+                discordStatus = 'réseau';
+                return false;
+            } finally {
+                if (btn) btn.disabled = false;
+            }
         }
 
         function copyFormattedCVFromForm() {
@@ -1236,420 +1343,39 @@
             const link = document.getElementById('cv-link').value.trim();
             const motiv = document.getElementById('cv-motivation').value.trim() || '[Non renseigné]';
 
-            const ticket = `📄 **CANDIDATURE DYNASTY 8 IMMO**\n` +
-                           `👤 **Citoyen :** ${name}\n` +
-                           `📞 **Contact IG / Discord :** ${contact}\n` +
-                           `💼 **Poste visé :** ${role}\n` +
-                           `🕒 **Disponibilités :** ${avail}\n` +
-                           `🔗 **CV :** ${link || 'Joint en entretien'}\n` +
-                           `📝 **Motivations :**\n${motiv}`;
-            copyText(ticket, 'Ticket de candidature copié pour Discord !');
+            const ticket = `CANDIDATURE Dinasty 8 IMMO\n` +
+                           `• Nom : ${name}\n` +
+                           `• Contact : ${contact}\n` +
+                           `• Poste / Demande : ${role}\n` +
+                           `• Disponibilités : ${avail}\n` +
+                           `• CV : ${link || 'Joint en entretien'}\n` +
+                           `• Motivations :\n${motiv}`;
+            copyText(ticket, 'Ticket de candidature copié dans le presse-papiers.');
         }
 
-        // --- 9. ADMINISTRATION & PIN ---
-        function openAdminAccess() {
-            playSound('click');
-            if (isAdminAuthenticated) {
-                switchView('admin');
-            } else {
-                document.getElementById('pin-input').value = '';
-                document.getElementById('pin-modal').classList.remove('hidden');
-                setTimeout(() => document.getElementById('pin-input').focus(), 100);
-            }
-        }
-
-        function closePinModal() {
-            document.getElementById('pin-modal')?.classList.add('hidden');
-        }
-
-        function verifyPin(e) {
-            e.preventDefault();
-            if (document.getElementById('pin-input').value.trim() === settings.pin) {
-                isAdminAuthenticated = true;
-                closePinModal();
-                switchView('admin');
-                playSound('success');
-                showToast('Accès Direction autorisé.', 'success');
-            } else {
-                playSound('click');
-                showToast('Code PIN refusé.', 'error');
-            }
-        }
-
-        function logoutAdmin() {
-            isAdminAuthenticated = false;
-            switchView('public');
-            playSound('click');
-            showToast('Terminal verrouillé.', 'info');
-        }
-
-        function switchView(view) {
-            if (view === 'admin') {
-                document.getElementById('public-view').classList.add('hidden');
-                document.getElementById('admin-view').classList.remove('hidden');
-                renderAdminProperties();
-                renderAdminCandidates();
-                document.getElementById('setting-pin').value = settings.pin;
-                document.getElementById('setting-contact').value = settings.agencyContact;
-                document.getElementById('setting-map').value = settings.mapImage || 'carte-gta5.jpg';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                document.getElementById('admin-view')?.classList.add('hidden');
-                document.getElementById('public-view').classList.remove('hidden');
-                selectDistrict(selectedDistrict, false);
-            }
-        }
-
-        function switchAdminTab(tab) {
-            playSound('click');
-            ['properties', 'candidates', 'settings'].forEach(t => {
-                document.getElementById(`admin-tab-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-btn-${t}`);
-                btn.className = 'px-5 py-3 font-hud font-bold text-sm uppercase tracking-wider border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap';
-            });
-            document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
-            document.getElementById(`tab-btn-${tab}`).className = 'px-5 py-3 font-hud font-bold text-sm uppercase tracking-wider border-b-2 border-d8-emerald text-d8-emerald whitespace-nowrap';
-        }
-
-        function handleAddProperty(e) {
-            e.preventDefault();
-            const rawImgs = document.getElementById('prop-images').value.trim();
-            const imgArray = rawImgs 
-                ? rawImgs.split(',').map(s => s.trim()).filter(Boolean)
-                : ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'];
-
-            const newProp = {
-                id: 'D8-' + Math.floor(200 + Math.random() * 799),
-                title: document.getElementById('prop-title').value.trim(),
-                district: document.getElementById('prop-district').value,
-                status: document.getElementById('prop-status').value,
-                price: Number(document.getElementById('prop-price').value),
-                rooms: Number(document.getElementById('prop-rooms').value) || 0,
-                garage: Number(document.getElementById('prop-garage').value) || 0,
-                x: pickX, y: pickY,
-                images: imgArray,
-                description: document.getElementById('prop-desc').value.trim()
-            };
-
-            if (editingId) {
-                const p = properties.find(x => x.id === editingId);
-                if (p) {
-                    const before = p.price;
-                    Object.assign(p, newProp, { id: p.id });
-                    applyPriceChange(p, before);
-                    saveData(); renderAdminProperties(); cancelEdit();
-                    playSound('success'); showToast(`Bien ${p.id} mis à jour.`, 'success');
-                    return;
-                }
-            }
-            properties.unshift(newProp);
-            saveData();
-            renderAdminProperties();
-            e.target.reset();
-            playSound('success');
-            showToast(`Bien ${newProp.id} publié sur le radar !`, 'success');
-            clearPick();
-        }
-
-        function changePropertyStatus(id, newStatus) {
-            const p = properties.find(item => item.id === id);
-            if (p) {
-                p.status = newStatus;
-                saveData();
-                renderAdminProperties();
-                playSound('click');
-                showToast(`Statut de ${p.title} : ${newStatus}`, 'info');
-            }
-        }
-
-        function deleteProperty(id) {
-            const target = properties.find(p => p.id === id);
-            if (!confirm(`Supprimer « ${target ? target.title : id} » ?`)) return;
-            if (editingId === id) cancelEdit();
-            properties = properties.filter(p => p.id !== id);
-            saveData();
-            renderAdminProperties();
-            playSound('click');
-            showToast('Bien supprimé.', 'info');
-        }
-
-        let editingId = null, pickX = null, pickY = null, localMapData = null;
-
-        function setMapImages() {
-            const name = settings.mapImage || 'carte-gta5.jpg';
-            const first = localMapData || name;
-            ['map-img', 'pick-img'].forEach(id => {
-                const i = document.getElementById(id);
-                if (!i) return;
-                let retried = false;
-                i.onerror = () => {
-                    if (!retried && settings.githubRepo && !/^(https?:|data:)/.test(first)) { retried = true; i.src = `https://raw.githubusercontent.com/${settings.githubRepo}/HEAD/${name}`; return; }
-                    i.classList.add('hidden'); document.getElementById('map-empty')?.classList.remove('hidden');
-                };
-                i.onload = () => { i.classList.remove('hidden'); document.getElementById('map-empty')?.classList.add('hidden'); };
-                i.src = first;
-            });
-        }
-
-        function priceLabel(p) { return formatUSD(p.price) + (p.type === 'LOCATION' ? ' / ' + (p.rentPeriod || 'semaine') : ''); }
-
-        function renderHeroFeatured() {
-            const card = document.getElementById('hero-card');
-            if (!card) return;
-            const p = properties.find(x => x.featured && x.status !== 'VENDU');
-            card.parentElement.classList.toggle('hidden', !p);
-            if (!p) return;
-            card.onclick = () => openPropertyModal(p.id);
-            document.getElementById('hero-img').src = (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80';
-            document.getElementById('hero-district').textContent = p.district;
-            document.getElementById('hero-title').textContent = p.title;
-            document.getElementById('hero-price').textContent = priceLabel(p);
-            document.getElementById('hero-rooms').textContent = `${p.rooms} chambres`;
-            document.getElementById('hero-garage').textContent = `Garage ${p.garage} places`;
-            document.getElementById('hero-type').textContent = p.type === 'LOCATION' ? 'Location' : 'Achat';
-        }
-
-        function renderMapPins(list) {
-            const box = document.getElementById('map-pins');
-            if (!box) return;
-            box.innerHTML = list.filter(p => typeof p.x === 'number' && typeof p.y === 'number' && (p.status !== 'VENDU' || document.getElementById('map-show-sold')?.checked)).map(p => {
-                const c = p.status === 'VENDU' ? '#EF4444' : p.status === 'EXCLUSIVITÉ' ? '#F59E0B' : '#10B981';
-                const t = `${p.title} — ${priceLabel(p)}`.replace(/"/g, '&quot;');
-                return `<button onclick="openPropertyModal('${p.id}')" onmouseenter="playSound('hover')" title="${t}" class="absolute -ml-2.5 -mt-2.5 w-5 h-5 rounded-full border-2 border-obsidian transition-transform hover:scale-150" style="left:${p.x}%;top:${p.y}%;background:${c};box-shadow:0 0 12px ${c}"></button>`;
-            }).join('');
-        }
-
-        function setPick(x, y) {
-            const ok = typeof x === 'number' && typeof y === 'number';
-            pickX = ok ? x : null; pickY = ok ? y : null;
-            const dot = document.getElementById('pick-dot');
-            dot.classList.toggle('hidden', !ok);
-            if (ok) { dot.style.left = x + '%'; dot.style.top = y + '%'; }
-            document.getElementById('pick-label').textContent = ok ? `Position : ${x}% / ${y}%` : "Aucune position : le bien n'apparaît pas sur la carte.";
-        }
-
-        function clearPick() { setPick(null, null); }
-
-        function pickOnMap(e) {
-            const r = e.currentTarget.getBoundingClientRect();
-            setPick(+(((e.clientX - r.left) / r.width) * 100).toFixed(2), +(((e.clientY - r.top) / r.height) * 100).toFixed(2));
-            playSound('click');
-        }
-
-        function exportCatalogue() {
-            const data = { properties, settings: { agencyContact: settings.agencyContact, mapImage: settings.mapImage, discordWebhook: settings.discordWebhook } };
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-            a.download = 'catalogue.json';
-            a.click();
-            URL.revokeObjectURL(a.href);
-            playSound('success');
-            showToast('catalogue.json prêt : mets-le en ligne avec le site.', 'success');
-        }
-
-        function applyPriceChange(p, before) {
-            if (p.price === before) return;
-            if (p.price < before) p.oldPrice = before; else delete p.oldPrice;
-        }
-
-        function updatePropertyPrice(id, value) {
-            const p = properties.find(x => x.id === id);
-            const price = Math.round(Number(value));
-            if (!p) return;
-            if (!(price > 0)) { showToast('Prix invalide.', 'error'); renderAdminProperties(); return; }
-            if (price === p.price) return;
-            const before = p.price;
-            p.price = price;
-            applyPriceChange(p, before);
-            saveData(); renderAdminProperties(); playSound('success');
-            showToast(`${p.title} : ${formatUSD(before)} → ${formatUSD(price)}`, 'success');
-        }
-
-        function editProperty(id) {
-            const p = properties.find(x => x.id === id);
-            if (!p) return;
-            editingId = id;
-            document.getElementById('prop-title').value = p.title;
-            document.getElementById('prop-district').value = p.district;
-            document.getElementById('prop-status').value = p.status;
-            document.getElementById('prop-price').value = p.price;
-            document.getElementById('prop-rooms').value = p.rooms;
-            document.getElementById('prop-garage').value = p.garage;
-            document.getElementById('prop-images').value = (p.images || []).join(', ');
-            document.getElementById('prop-desc').value = p.description;
-            setPick(p.x, p.y);
-            document.getElementById('form-title').textContent = `Modifier ${p.id}`;
-            document.getElementById('form-submit-label').textContent = 'Enregistrer les modifications';
-            document.getElementById('form-submit-icon').className = 'fa-solid fa-floppy-disk mr-1';
-            document.getElementById('form-cancel').classList.remove('hidden');
-            document.getElementById('add-property-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            playSound('click');
-        }
-
-        function cancelEdit() {
-            editingId = null;
-            clearPick();
-            document.getElementById('add-property-form').reset();
-            document.getElementById('form-title').textContent = 'Publier une Annonce';
-            document.getElementById('form-submit-label').textContent = 'Publier sur le réseau';
-            document.getElementById('form-submit-icon').className = 'fa-solid fa-plus mr-1';
-            document.getElementById('form-cancel').classList.add('hidden');
-        }
-
-        function resetDefaultData() {
-            if (!confirm('Restaurer le catalogue par défaut ? Vos modifications seront perdues.')) return;
-            properties = [...DEFAULT_PROPERTIES];
-            saveData();
-            renderAdminProperties();
-            showToast('Catalogue par défaut restauré.', 'info');
-        }
-
-        function renderAdminProperties() {
-            const container = document.getElementById('admin-properties-list');
-            const q = (document.getElementById('admin-search')?.value || '').toLowerCase().trim();
-            const rows = properties.filter(p => !q || `${p.title} ${p.id} ${p.district}`.toLowerCase().includes(q));
-            container.innerHTML = rows.map(p => `
-                <div class="glass-panel p-4 rounded-2xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <img src="${p.images[0]}" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=300&q=80'" class="w-16 h-14 rounded-xl object-cover shrink-0">
-                        <div class="min-w-0">
-                            <span class="text-[11px] font-hud uppercase text-d8-emerald">${p.id} • ${p.district}</span>
-                            <h4 class="font-display font-bold text-white text-sm truncate">${p.title}</h4>
-                            <label class="flex items-center gap-1 mt-0.5" title="Modifier le prix (Entrée pour valider)"><span class="font-hud font-bold text-d8-gold text-sm">$</span><input type="number" min="1" value="${p.price}" onchange="updatePropertyPrice('${p.id}', this.value)" onkeydown="if(event.key==='Enter')this.blur()" class="w-32 px-2 py-1 rounded-lg bg-obsidian border border-white/10 focus:border-d8-gold outline-none font-hud font-bold text-d8-gold text-sm"></label>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <select onchange="changePropertyStatus('${p.id}', this.value)" class="px-2.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs font-hud font-bold uppercase text-white outline-none">
-                            <option value="NOUVEAU" ${p.status === 'NOUVEAU' ? 'selected' : ''}>NOUVEAU</option>
-                            <option value="EXCLUSIVITÉ" ${p.status === 'EXCLUSIVITÉ' ? 'selected' : ''}>EXCLUSIVITÉ</option>
-                            <option value="DISPONIBLE" ${p.status === 'DISPONIBLE' ? 'selected' : ''}>DISPONIBLE</option>
-                            <option value="VENDU" ${p.status === 'VENDU' ? 'selected' : ''}>VENDU</option>
-                        </select>
-                        <button onclick="editProperty('${p.id}')" class="p-2.5 rounded-xl bg-d8-emerald/15 hover:bg-d8-emerald text-d8-emerald hover:text-obsidian transition-colors" title="Modifier"><i class="fa-solid fa-pen text-xs"></i></button>
-                        <button onclick="deleteProperty('${p.id}')" class="p-2.5 rounded-xl bg-red-500/15 hover:bg-red-500 text-red-400 hover:text-white transition-colors" title="Supprimer">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderAdminCandidates() {
-            const container = document.getElementById('admin-candidates-list');
-            if (candidates.length === 0) {
-                container.innerHTML = `<div class="col-span-full glass-panel p-10 rounded-3xl text-center text-gray-400 text-sm">Aucune candidature reçue pour le moment.</div>`;
-                return;
-            }
-            container.innerHTML = candidates.map(c => `
-                <div class="glass-panel p-6 rounded-3xl border border-white/10 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-3">
-                            <div>
-                                <span class="text-xs font-hud font-bold uppercase text-d8-emerald">${c.role}</span>
-                                <h4 class="font-display text-lg font-bold text-white">${c.name}</h4>
-                                <p class="text-xs text-gray-400">${c.contact} • ${c.date}</p>
-                            </div>
-                            <select onchange="updateCandidateStatus('${c.id}', this.value)" class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/15 text-xs font-hud font-bold uppercase text-d8-gold outline-none">
-                                <option value="En attente" ${c.status === 'En attente' ? 'selected' : ''}>En attente</option>
-                                <option value="Entretien" ${c.status === 'Entretien' ? 'selected' : ''}>Entretien</option>
-                                <option value="Recruté" ${c.status === 'Recruté' ? 'selected' : ''}>Recruté</option>
-                                <option value="Refusé" ${c.status === 'Refusé' ? 'selected' : ''}>Refusé</option>
-                            </select>
-                        </div>
-                        <div class="p-3 rounded-xl bg-obsidian text-xs text-gray-300 space-y-1 mb-3">
-                            <p><strong class="text-gray-400">Dispos :</strong> ${c.availability}</p>
-                            <p class="break-all"><strong class="text-gray-400">CV :</strong> ${c.cvAttachment}</p>
-                        </div>
-                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">${c.motivation}</p>
-                    </div>
-                    <div class="flex gap-2 pt-3 border-t border-white/10">
-                        <button onclick="copyCandidateDiscord('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-d8-emerald/20 hover:bg-d8-emerald text-d8-emerald hover:text-obsidian font-hud font-bold text-xs uppercase transition-all">
-                            <i class="fa-brands fa-discord mr-1"></i> Copier Fiche
-                        </button>
-                        <button onclick="deleteCandidate('${c.id}')" class="px-3.5 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500 text-red-400 hover:text-white text-xs">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function updateCandidateStatus(id, status) {
-            const c = candidates.find(item => item.id === id);
-            if (c) {
-                c.status = status;
-                saveData();
-                playSound('click');
-                showToast(`Candidat ${c.name} : ${status}`, 'info');
-            }
-        }
-
-        function deleteCandidate(id) {
-            candidates = candidates.filter(c => c.id !== id);
-            saveData();
-            renderAdminCandidates();
-            showToast('Candidature supprimée.', 'info');
-        }
-
-        function copyCandidateDiscord(id) {
-            const c = candidates.find(item => item.id === id);
-            if (!c) return;
-            const txt = `📋 **DOSSIER CANDIDAT DYNASTY 8 [${c.status.toUpperCase()}]**\n• **Nom :** ${c.name}\n• **Contact :** ${c.contact}\n• **Poste :** ${c.role}\n• **Dispos :** ${c.availability}\n• **CV :** ${c.cvAttachment}\n• **Motivations :** ${c.motivation}`;
-            copyText(txt, 'Fiche candidat copiée pour Discord !');
-        }
-
-        function saveAdminSettings(e) {
-            e.preventDefault();
-            settings.pin = document.getElementById('setting-pin').value.trim() || '8888';
-            settings.agencyContact = document.getElementById('setting-contact').value.trim();
-            settings.mapImage = document.getElementById('setting-map').value.trim() || 'carte-gta5.jpg';
-            setMapImages();
-            saveData();
-            playSound('success');
-            showToast('Paramètres sauvegardés.', 'success');
-        }
-
-        // --- 10. SAUVEGARDE JSON & UTILITAIRES ---
-        function exportDataJSON() {
-            const blob = new Blob([JSON.stringify({ properties, candidates, settings }, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `dynasty8-ls-${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            playSound('success');
-            showToast('Sauvegarde JSON téléchargée !', 'success');
-        }
-
-        function importDataJSON(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                try {
-                    const data = JSON.parse(ev.target.result);
-                    if (Array.isArray(data.properties)) properties = data.properties;
-                    if (Array.isArray(data.candidates)) candidates = data.candidates;
-                    if (data.settings) settings = data.settings;
-                    saveData();
-                    renderAdminProperties();
-                    renderAdminCandidates();
-                    playSound('success');
-                    showToast('Données importées avec succès !', 'success');
-                } catch {
-                    showToast('Fichier JSON invalide.', 'error');
-                }
-            };
-            reader.readAsText(file);
-            e.target.value = '';
+        // --- 9. NAVIGATION & UTILITAIRES ---
+        function switchView() {
+            document.getElementById('public-view')?.classList.remove('hidden');
+            selectDistrict(selectedDistrict, false);
         }
 
         document.addEventListener('keydown', e => {
-            if (e.key !== 'Escape') return;
-            closePinModal();
-            if (!document.getElementById('property-modal').classList.contains('hidden')) closePropertyModal();
+            const m = document.getElementById('property-modal');
+            if (!m) return;
+            if (e.key === 'Tab' && !m.classList.contains('hidden')) {
+                const f = [...m.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null);
+                if (f.length) {
+                    const first = f[0], last = f[f.length - 1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+                return;
+            }
+            if (e.key === 'Escape' && !m.classList.contains('hidden')) {
+                closePropertyModal();
+            }
         });
+
         document.getElementById('property-modal').addEventListener('click', e => {
             if (e.target.id === 'property-modal') closePropertyModal();
         });
@@ -1679,21 +1405,21 @@
             const container = document.getElementById('toast-container');
             const el = document.createElement('div');
             const colors = {
-                success: 'border-d8-emerald bg-surface text-white',
+                success: 'border-champagne bg-navy text-ivory',
                 error: 'border-red-500 bg-red-950 text-red-100',
-                info: 'border-d8-gold bg-surface text-white'
+                info: 'border-champagne/70 bg-navy text-ivory'
             };
             const icons = {
-                success: 'fa-circle-check text-d8-emerald',
+                success: 'fa-circle-check text-champagne',
                 error: 'fa-triangle-exclamation text-red-400',
-                info: 'fa-satellite-dish text-d8-gold'
+                info: 'fa-circle-info text-champagne'
             };
-            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-2xl text-xs font-medium transition-all duration-300 ${colors[type]}`;
-            el.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${msg}</span>`;
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs font-medium transition-all duration-300 ${colors[type]}`;
+            el.innerHTML = `<i class="fa-solid ${icons[type]} text-base shrink-0"></i><span>${msg}</span>`;
             container.appendChild(el);
             setTimeout(() => {
                 el.style.opacity = '0';
-                el.style.transform = 'translateX(30px)';
+                el.style.transform = 'translateX(24px)';
                 setTimeout(() => el.remove(), 300);
             }, 3500);
         }
@@ -1703,7 +1429,7 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('visible');
                 });
-            }, { threshold: 0.1 });
+            }, { threshold: 0.08 });
             document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
         }
     </script>
