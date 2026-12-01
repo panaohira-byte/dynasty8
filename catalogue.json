@@ -1,10 +1,11 @@
 {
+  "updatedAt": "2026-12-01T11:31:07.530Z",
   "properties": [
     {
       "id": "D8-802",
       "title": "test",
       "district": "Vinewood Hills",
-      "status": "NOUVEAU",
+      "status": "EXCLUSIVITÉ",
       "price": 120000,
       "rooms": 3,
       "garage": 4,
@@ -23,8 +24,8 @@
     }
   ],
   "settings": {
-    "agencyContact": "Direction Dynasty 8 (Discord / 555-DYNASTY)",
     "mapImage": "carte-gta5.jpg",
+    "agencyContact": "Direction Dynasty 8 (Discord / 555-DYNASTY)",
     "discordWebhook": "https://discord.com/api/webhooks/1577257586581971024/ZPK7x7HLQazj3ngHW_pnvwvdTnqoJDp4EHxGz7N5rJmWULj8jRDSirlHGwv1avqSGr6K"
   }
 }
