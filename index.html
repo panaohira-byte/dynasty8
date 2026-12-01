@@ -7,7 +7,7 @@
     <meta name="description" content="Dynasty 8 Immo : catalogue des biens à Los Santos, carte interactive, recrutement et collaborations.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Dynasty 8 Immo — Réseau Immobilier Los Santos">
-    <meta property="og:description" content="Découvrez les biens disponibles sur la carte, simulez votre financement et rejoignez l'agence.">
+    <meta property="og:description" content="Découvrez les biens disponibles sur la carte, achetez ou louez votre bien et rejoignez l'agence.">
     <meta name="theme-color" content="#0a0a0a">
     
     <!-- Tailwind CSS -->
@@ -245,7 +245,7 @@
                         </h1>
 
                         <p class="text-gray-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-                            Explorez nos propriétés exclusives via le radar interactif par quartier, simulez votre financement en temps réel ou déposez votre candidature pour rejoindre l'élite des agents Dynasty 8.
+                            Explorez nos propriétés exclusives via le radar interactif par quartier, trouvez un bien à acheter ou à louer, ou déposez votre candidature pour rejoindre l'élite des agents Dynasty 8.
                         </p>
 
                         <div class="flex flex-wrap gap-4 pt-2">
@@ -278,9 +278,9 @@
 
                     <!-- Carte Aperçu Dynamique Hero -->
                     <div class="lg:col-span-5">
-                        <div class="glass-panel rounded-3xl p-4 border border-d8-emerald/30 shadow-2xl relative group">
+                        <div id="hero-card" class="glass-panel rounded-3xl p-4 border border-d8-emerald/30 shadow-2xl relative group cursor-pointer">
                             <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80" alt="Villa Vinewood" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <img id="hero-img" src="" alt="Bien à la une" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
                                 
                                 <div class="absolute top-3 left-3 flex gap-2">
@@ -291,16 +291,16 @@
 
                                 <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
                                     <div>
-                                        <p class="text-xs font-hud uppercase tracking-widest text-d8-emerald">Vinewood Hills // Secteur 01</p>
-                                        <h3 class="font-display text-xl font-bold text-white">Manoir Eclipse Panorama</h3>
+                                        <p id="hero-district" class="text-xs font-hud uppercase tracking-widest text-d8-emerald"></p>
+                                        <h3 id="hero-title" class="font-display text-xl font-bold text-white"></h3>
                                     </div>
-                                    <span class="font-hud text-2xl font-bold text-d8-gold">$4,850,000</span>
+                                    <span id="hero-price" class="font-hud text-2xl font-bold text-d8-gold"></span>
                                 </div>
                             </div>
                             <div class="mt-3 flex items-center justify-between px-2 py-1 text-xs text-gray-400 font-hud">
-                                <span><i class="fa-solid fa-helicopter text-d8-emerald mr-1"></i> Héliport Privé</span>
-                                <span><i class="fa-solid fa-car text-d8-emerald mr-1"></i> Garage 10 Places</span>
-                                <span><i class="fa-solid fa-shield-halved text-d8-gold mr-1"></i> Sécurité Max</span>
+                                <span><i class="fa-solid fa-bed text-d8-emerald mr-1"></i> <b id="hero-rooms" class="font-normal"></b></span>
+                                <span><i class="fa-solid fa-car text-d8-emerald mr-1"></i> <b id="hero-garage" class="font-normal"></b></span>
+                                <span><i class="fa-solid fa-key text-d8-gold mr-1"></i> <b id="hero-type" class="font-normal"></b></span>
                             </div>
                         </div>
                     </div>
@@ -421,6 +421,12 @@
                         <option value="EXCLUSIVITÉ">Exclusivités VIP</option>
                         <option value="DISPONIBLE">Disponibles (Non vendus)</option>
                         <option value="VENDU">Biens Vendus</option>
+                    </select>
+
+                    <select id="type-filter" onchange="filterProperties(); playSound('click')" class="px-4 py-2.5 rounded-xl bg-surfaceLight border border-white/10 focus:border-d8-emerald outline-none text-sm text-gray-200 font-medium cursor-pointer">
+                        <option value="ALL">Achat &amp; Location</option>
+                        <option value="ACHAT">Achat</option>
+                        <option value="LOCATION">Location</option>
                     </select>
 
                     <select id="budget-filter" onchange="filterProperties(); playSound('click')" class="px-4 py-2.5 rounded-xl bg-surfaceLight border border-white/10 focus:border-d8-emerald outline-none text-sm text-gray-200 font-medium cursor-pointer">
@@ -616,7 +622,7 @@
 
                         <div class="mt-3 flex items-baseline gap-3">
                             <span id="modal-price" class="font-hud text-3xl font-bold text-d8-gold"></span>
-                            <span class="text-xs text-gray-400 font-hud uppercase">Prix Net Agence</span>
+                            <span id="modal-price-label" class="text-xs text-gray-400 font-hud uppercase">Prix Net Agence</span>
                         </div>
 
                         <!-- Caractéristiques rapides -->
@@ -636,37 +642,6 @@
                         </div>
 
                         <p id="modal-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5"></p>
-
-                        <!-- SIMULATEUR DE PRÊT / MENSUALITÉS RP -->
-                        <div class="p-4 rounded-2xl bg-obsidian/90 border border-d8-emerald/30 space-y-3 mb-5">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-hud font-bold uppercase tracking-wider text-d8-emerald flex items-center gap-1.5">
-                                    <i class="fa-solid fa-calculator"></i> Simulateur Financement RP
-                                </span>
-                                <span class="text-[11px] text-gray-400">Taux fixe 4.5%</span>
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-gray-400">Apport initial (<span id="sim-down-pct" class="text-white font-bold">20%</span>)</span>
-                                    <span id="sim-down-amount" class="font-hud font-bold text-d8-gold">$0</span>
-                                </div>
-                                <input type="range" id="sim-down-slider" min="0" max="80" step="5" value="20" oninput="updateLoanSimulator()" class="w-full">
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-gray-400">Durée remboursement</span>
-                                    <span id="sim-weeks-label" class="font-hud font-bold text-white">8 semaines RP</span>
-                                </div>
-                                <input type="range" id="sim-weeks-slider" min="2" max="24" step="2" value="8" oninput="updateLoanSimulator()" class="w-full">
-                            </div>
-
-                            <div class="pt-2 border-t border-white/10 flex justify-between items-center">
-                                <span class="text-xs text-gray-300">Échéance hebdomadaire :</span>
-                                <span id="sim-weekly-payment" class="font-hud text-xl font-bold text-d8-emerald">$0 / sem.</span>
-                            </div>
-                        </div>
                     </div>
 
                     <!-- Bouton Action RDV -->
@@ -946,6 +921,7 @@
             const exclusiveCount = properties.filter(p => p.status === 'EXCLUSIVITÉ').length;
             document.getElementById('hero-stat-available').textContent = availableCount;
             document.getElementById('hero-stat-exclusive').textContent = exclusiveCount;
+            renderHeroFeatured();
             const ap = document.getElementById('admin-prop-count'); if (ap) ap.textContent = properties.length;
             const ac = document.getElementById('admin-cv-count'); if (ac) ac.textContent = candidates.length;
         }
@@ -1030,6 +1006,7 @@
             const statusFilter = document.getElementById('status-filter').value;
             const sortBy = document.getElementById('sort-select').value;
             const budget = document.getElementById('budget-filter').value;
+            const type = document.getElementById('type-filter').value;
 
             let list = properties.filter(p => {
                 const matchDistrict = selectedDistrict === 'Tous' || p.district === selectedDistrict;
@@ -1040,7 +1017,8 @@
                         ? p.status !== 'VENDU' 
                         : p.status === statusFilter;
                 const matchBudget = budget === 'ALL' || (budget === 'MAX' ? p.price > 2000000 : p.price <= Number(budget));
-                return matchDistrict && matchQuery && matchStatus && matchBudget;
+                const matchType = type === 'ALL' || (p.type || 'ACHAT') === type;
+                return matchDistrict && matchQuery && matchStatus && matchBudget && matchType;
             });
 
             if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
@@ -1054,6 +1032,7 @@
             document.getElementById('status-filter').value = 'ALL';
             document.getElementById('sort-select').value = 'newest';
             document.getElementById('budget-filter').value = 'ALL';
+            document.getElementById('type-filter').value = 'ALL';
             selectDistrict('Tous');
         }
 
@@ -1096,7 +1075,7 @@
                             </div>` : ''}
 
                             <div class="absolute bottom-3 left-4 right-4 flex justify-between items-end">
-                                <div class="flex flex-col">${drop ? `<span class="text-xs font-hud text-gray-300 line-through">${formatUSD(prop.oldPrice)}</span><span class="mb-1 w-fit px-2 py-0.5 rounded bg-d8-crimson text-white text-[10px] font-hud font-bold uppercase tracking-wider">Baisse -${Math.round((1 - prop.price / prop.oldPrice) * 100)}%</span>` : ''}<span class="font-hud text-2xl font-bold ${isSold ? 'text-gray-400 line-through' : 'text-d8-gold'} drop-shadow">${formatUSD(prop.price)}</span></div>
+                                <div class="flex flex-col">${drop ? `<span class="text-xs font-hud text-gray-300 line-through">${formatUSD(prop.oldPrice)}</span><span class="mb-1 w-fit px-2 py-0.5 rounded bg-d8-crimson text-white text-[10px] font-hud font-bold uppercase tracking-wider">Baisse -${Math.round((1 - prop.price / prop.oldPrice) * 100)}%</span>` : ''}<span class="font-hud text-2xl font-bold ${isSold ? 'text-gray-400 line-through' : 'text-d8-gold'} drop-shadow">${priceLabel(prop)}</span></div>
                                 ${prop.images && prop.images.length > 1 ? `<span class="text-[11px] font-hud bg-obsidian/80 px-2 py-0.5 rounded text-gray-300"><i class="fa-solid fa-images text-d8-emerald mr-1"></i>${prop.images.length}</span>` : ''}
                             </div>
                         </div>
@@ -1117,7 +1096,7 @@
                         </div>
 
                         <button onclick="openPropertyModal('${prop.id}')" class="w-full py-3 rounded-xl ${isSold ? 'bg-surfaceLight text-gray-400 hover:text-white' : 'bg-d8-emerald/15 hover:bg-d8-emerald text-d8-emerald hover:text-obsidian border border-d8-emerald/40'} font-hud font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2">
-                            <span>${isSold ? 'Consulter l\'archive' : 'Inspecter & Simuler Prêt'}</span>
+                            <span>${isSold ? 'Consulter l\'archive' : 'Voir le bien'}</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -1149,16 +1128,12 @@
 
             document.getElementById('modal-district').textContent = `${prop.district} // SAN ANDREAS`;
             document.getElementById('modal-title').textContent = prop.title;
-            document.getElementById('modal-price').textContent = formatUSD(prop.price);
+            document.getElementById('modal-price').textContent = priceLabel(prop);
+            document.getElementById('modal-price-label').textContent = prop.type === 'LOCATION' ? 'Loyer' : 'Prix Net Agence';
             document.getElementById('modal-rooms').textContent = prop.rooms;
             document.getElementById('modal-garage').textContent = `${prop.garage} pl.`;
             document.getElementById('modal-ref').textContent = prop.id;
             document.getElementById('modal-desc').textContent = prop.description;
-
-            // Réinitialiser simulateur de prêt
-            document.getElementById('sim-down-slider').value = 20;
-            document.getElementById('sim-weeks-slider').value = 8;
-            updateLoanSimulator();
 
             document.getElementById('property-modal').classList.remove('hidden');
         }
@@ -1175,36 +1150,16 @@
             activeModalProperty = null;
         }
 
-        function updateLoanSimulator() {
-            if (!activeModalProperty) return;
-            const price = activeModalProperty.price;
-            const downPct = Number(document.getElementById('sim-down-slider').value);
-            const weeks = Number(document.getElementById('sim-weeks-slider').value);
-
-            const downAmount = Math.round(price * (downPct / 100));
-            const principal = price - downAmount;
-            const interestRate = 0.045; // 4.5% frais de dossier / crédit RP
-            const totalToPay = principal * (1 + interestRate);
-            const weeklyPayment = Math.round(totalToPay / weeks);
-
-            document.getElementById('sim-down-pct').textContent = `${downPct}%`;
-            document.getElementById('sim-down-amount').textContent = formatUSD(downAmount);
-            document.getElementById('sim-weeks-label').textContent = `${weeks} semaines RP`;
-            document.getElementById('sim-weekly-payment').textContent = `${formatUSD(weeklyPayment)} / sem.`;
-        }
 
         function copyAppointmentMessage() {
             if (!activeModalProperty) return;
             const p = activeModalProperty;
-            const downPct = document.getElementById('sim-down-slider').value;
-            const weeks = document.getElementById('sim-weeks-slider').value;
-            const weekly = document.getElementById('sim-weekly-payment').textContent;
 
             const msg = `🏛️ **DEMANDE DE VISITE — DYNASTY 8 IMMO**\n` +
                         `• **Réf. Bien :** \`${p.id}\` — **${p.title}**\n` +
                         `• **Secteur :** ${p.district}\n` +
-                        `• **Prix :** ${formatUSD(p.price)}\n` +
-                        `• **Simulation souhaitée :** Apport ${downPct}% sur ${weeks} sem. (${weekly})\n` +
+                        `• **Type :** ${p.type === 'LOCATION' ? 'Location' : 'Achat'}\n` +
+                        `• **Prix :** ${priceLabel(p)}\n` +
                         `• **Contact Agence :** ${settings.agencyContact}`;
 
             copyText(msg, 'Fiche RDV copiée ! Collez-la sur Discord ou SMS IG.');
@@ -1436,12 +1391,30 @@
             });
         }
 
+        function priceLabel(p) { return formatUSD(p.price) + (p.type === 'LOCATION' ? ' / ' + (p.rentPeriod || 'semaine') : ''); }
+
+        function renderHeroFeatured() {
+            const card = document.getElementById('hero-card');
+            if (!card) return;
+            const p = properties.find(x => x.featured && x.status !== 'VENDU');
+            card.parentElement.classList.toggle('hidden', !p);
+            if (!p) return;
+            card.onclick = () => openPropertyModal(p.id);
+            document.getElementById('hero-img').src = (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80';
+            document.getElementById('hero-district').textContent = p.district;
+            document.getElementById('hero-title').textContent = p.title;
+            document.getElementById('hero-price').textContent = priceLabel(p);
+            document.getElementById('hero-rooms').textContent = `${p.rooms} chambres`;
+            document.getElementById('hero-garage').textContent = `Garage ${p.garage} places`;
+            document.getElementById('hero-type').textContent = p.type === 'LOCATION' ? 'Location' : 'Achat';
+        }
+
         function renderMapPins(list) {
             const box = document.getElementById('map-pins');
             if (!box) return;
             box.innerHTML = list.filter(p => typeof p.x === 'number' && typeof p.y === 'number' && (p.status !== 'VENDU' || document.getElementById('map-show-sold')?.checked)).map(p => {
                 const c = p.status === 'VENDU' ? '#EF4444' : p.status === 'EXCLUSIVITÉ' ? '#F59E0B' : '#10B981';
-                const t = `${p.title} — ${formatUSD(p.price)}`.replace(/"/g, '&quot;');
+                const t = `${p.title} — ${priceLabel(p)}`.replace(/"/g, '&quot;');
                 return `<button onclick="openPropertyModal('${p.id}')" onmouseenter="playSound('hover')" title="${t}" class="absolute -ml-2.5 -mt-2.5 w-5 h-5 rounded-full border-2 border-obsidian transition-transform hover:scale-150" style="left:${p.x}%;top:${p.y}%;background:${c};box-shadow:0 0 12px ${c}"></button>`;
             }).join('');
         }
