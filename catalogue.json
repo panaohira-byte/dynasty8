@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T11:31:07.530Z",
+  "updatedAt": "2026-12-01T12:01:37.634Z",
   "properties": [
     {
       "id": "D8-802",
@@ -9,8 +9,8 @@
       "price": 120000,
       "rooms": 3,
       "garage": 4,
-      "x": null,
-      "y": null,
+      "x": 41.5,
+      "y": 72.5,
       "type": "ACHAT",
       "rentPeriod": "mois",
       "images": [
