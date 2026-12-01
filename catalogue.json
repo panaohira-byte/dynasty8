@@ -1,28 +1,6 @@
 {
-  "updatedAt": "2026-12-01T12:09:43.378Z",
-  "properties": [
-    {
-      "id": "D8-802",
-      "title": "test",
-      "district": "Vinewood Hills",
-      "status": "EXCLUSIVITÉ",
-      "price": 120000,
-      "rooms": 3,
-      "garage": 4,
-      "x": 50.5,
-      "y": 79.7,
-      "type": "ACHAT",
-      "rentPeriod": "mois",
-      "images": [
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeMaDnZM7MWFJ_GjnibLSkDsowmbo8_6U-hXbA7kguOBt6JCvKdL9fhEw&s=10",
-        "https://raw.githubusercontent.com/panaohira-byte/dynasty8/HEAD/images/1796123003851-0.jpg",
-        "https://raw.githubusercontent.com/panaohira-byte/dynasty8/HEAD/images/1796123034092-0.jpg",
-        "https://raw.githubusercontent.com/panaohira-byte/dynasty8/HEAD/images/1796123045756-0.jpg"
-      ],
-      "description": "test",
-      "featured": false
-    }
-  ],
+  "updatedAt": "2026-12-01T12:21:04.641Z",
+  "properties": [],
   "settings": {
     "mapImage": "carte-gta5.jpg",
     "agencyContact": "Direction Dynasty 8 (Discord / 555-DYNASTY)",
