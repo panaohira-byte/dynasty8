@@ -1243,7 +1243,8 @@
                 const f = fileInput.files && fileInput.files[0];
                 if (f && f.size > 8 * 1024 * 1024) { showToast('Fichier trop lourd (8 Mo max).', 'error'); return; }
                 if (!(await sendCVToDiscord(newCV, f, linkVal))) {
-                    showToast('Envoi impossible. Utilise « Copier Ticket Discord » et envoie-le à la direction.', 'error');
+                    const why = { 404: 'webhook introuvable ou supprimé', 401: 'webhook invalide', 413: 'fichier trop lourd', 429: 'trop de demandes, réessaie dans une minute', 'réseau': 'connexion bloquée ou lien webhook incorrect' }[discordStatus] || 'erreur Discord';
+                    showToast(`Envoi impossible (${discordStatus} : ${why}). Utilise « Copier Ticket Discord » et envoie-le à la direction.`, 'error');
                     return;
                 }
             }
@@ -1255,6 +1256,8 @@
             showToast(settings.discordWebhook ? 'Candidature envoyée à la direction !' : 'Pense à copier le ticket Discord et à l\'envoyer à la direction.', 'success');
         }
 
+        let discordStatus = null;
+
         async function sendCVToDiscord(cv, file, link) {
             const btn = document.querySelector('#cv-form button[type="submit"]');
             if (btn) btn.disabled = true;
@@ -1265,8 +1268,9 @@
                 fd.append('payload_json', JSON.stringify({ content, allowed_mentions: { parse: [] } }));
                 if (file) fd.append('files[0]', file, file.name);
                 const r = await fetch(settings.discordWebhook, { method: 'POST', body: fd });
+                discordStatus = r.status;
                 return r.ok;
-            } catch { return false; } finally { if (btn) btn.disabled = false; }
+            } catch { discordStatus = 'réseau'; return false; } finally { if (btn) btn.disabled = false; }
         }
 
         function copyFormattedCVFromForm() {
