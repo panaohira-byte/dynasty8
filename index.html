@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dinasty 8 IMMO — Maison Immobilière &amp; Propriétés d'Exception</title>
-    <meta name="description" content="Dinasty 8 Immo : sélection de résidences d'exception, cartographie interactive des secteurs, achat, location et recrutement.">
+    <title>DYNASTY 8 IMMO — Maison Immobilière &amp; Propriétés d'Exception</title>
+    <meta name="description" content="Dynasty 8 Immo : sélection de résidences d'exception, cartographie interactive des secteurs, achat, location et recrutement.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Dinasty 8 Immo — Maison Immobilière &amp; Propriétés d'Exception">
-    <meta property="og:description" content="Explorez les propriétés disponibles sur la carte interactive, affinez votre sélection et prenez rendez-vous avec Dinasty 8 Immo.">
+    <meta property="og:title" content="Dynasty 8 Immo — Maison Immobilière &amp; Propriétés d'Exception">
+    <meta property="og:description" content="Explorez les propriétés disponibles sur la carte interactive, affinez votre sélection et prenez rendez-vous avec Dynasty 8 Immo.">
     <meta name="theme-color" content="#101B2B">
 
     <!-- Tailwind CSS -->
@@ -132,6 +132,15 @@
             transform: translateY(0);
         }
 
+        /* Curseurs d'inspection visuelle */
+        #modal-main-img,
+        #map-img,
+        #pick-img,
+        #prop-images-preview img,
+        #admin-properties-list img {
+            cursor: zoom-in;
+        }
+
         /* Scrollbar sobre */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #EAECEF; }
@@ -157,7 +166,7 @@
     <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ========================================== -->
-    <!-- EN-TÊTE ARCHITECTURAL DINASTY 8 IMMO       -->
+    <!-- EN-TÊTE ARCHITECTURAL DYNASTY 8 IMMO       -->
     <!-- ========================================== -->
     <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-champagne/25 text-ivory">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -170,7 +179,7 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2.5">
-                            <span class="font-display font-bold text-2xl tracking-wide text-ivory">DINASTY <span class="text-champagne">8</span> IMMO</span>
+                            <span class="font-display font-bold text-2xl tracking-wide text-ivory">DYNASTY <span class="text-champagne">8</span> IMMO</span>
                             <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.2em] bg-champagne/10 text-champagne border border-champagne/30 rounded">Maison Privée</span>
                         </div>
                         <p class="text-[11px] uppercase tracking-[0.22em] text-ivory/60">Propriétés &amp; Conseil Immobilier</p>
@@ -197,11 +206,11 @@
                         <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                     </a>
 
-                    <button onclick="toggleAudio()" id="audio-toggle-btn" aria-label="Activer ou désactiver les sons" class="min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-navyLight hover:bg-white/10 border border-white/15 text-champagne transition-colors" title="Activer/Désactiver les sons d'interface">
+                    <button type="button" onclick="toggleAudio()" id="audio-toggle-btn" aria-label="Activer ou désactiver les sons" class="min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-navyLight hover:bg-white/10 border border-white/15 text-champagne transition-colors" title="Activer/Désactiver les sons d'interface">
                         <i id="audio-icon" class="fa-solid fa-volume-high text-sm"></i>
                     </button>
 
-                    <button onclick="toggleMobileMenu()" aria-label="Ouvrir le menu" class="md:hidden min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-navyLight border border-white/15 text-ivory">
+                    <button type="button" onclick="toggleMobileMenu()" aria-label="Ouvrir le menu" class="md:hidden min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-navyLight border border-white/15 text-ivory">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
@@ -226,7 +235,7 @@
         <!-- ========================================== -->
         <section id="top" class="relative min-h-[86vh] lg:min-h-[90vh] flex flex-col justify-between bg-navy text-ivory overflow-hidden border-b border-champagne/25">
             <!-- Photographie Plein Écran -->
-            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85" alt="Architecture contemporaine de prestige Dinasty 8 Immo" class="absolute inset-0 w-full h-full object-cover object-center hero-ken-burns">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85" alt="Architecture contemporaine de prestige Dynasty 8 Immo" class="absolute inset-0 w-full h-full object-cover object-center hero-ken-burns">
 
             <!-- Superpositions Gradient Éditoriales -->
             <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-navy/35"></div>
@@ -240,11 +249,11 @@
                     <div class="lg:col-span-7 space-y-6">
                         <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-navy/80 backdrop-blur-md border border-champagne/40 text-xs font-semibold uppercase tracking-[0.2em] text-champagne">
                             <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
-                            <span>Dinasty 8 IMMO &bull; Sélection Privée</span>
+                            <span>DYNASTY 8 IMMO &bull; Sélection Privée</span>
                         </div>
 
                         <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold text-ivory leading-[1.03] tracking-tight">
-                            L'excellence architecturale, portée par <span class="text-champagne italic font-semibold">Dinasty 8</span>.
+                            L'excellence architecturale, portée par <span class="text-champagne italic font-semibold">Dynasty 8</span>.
                         </h1>
 
                         <p class="text-ivory/85 text-base sm:text-lg max-w-xl leading-relaxed font-normal">
@@ -326,7 +335,7 @@
                         </div>
                         <div class="relative flex-1">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ivory/50 text-xs"></i>
-                            <input type="text" aria-label="Recherche rapide de propriété" oninput="document.getElementById('search-input').value = this.value; filterProperties();" placeholder="Saisissez un secteur, un nom de résidence ou un équipement..." class="w-full min-h-[44px] pl-9 pr-4 py-2 rounded-xl bg-navyLight border border-white/15 focus:border-champagne outline-none text-sm text-ivory placeholder-ivory/50">
+                            <input type="text" id="hero-search-input" aria-label="Recherche rapide de propriété" oninput="document.getElementById('search-input').value = this.value; filterProperties();" placeholder="Saisissez un secteur, un nom de résidence ou un équipement..." class="w-full min-h-[44px] pl-9 pr-4 py-2 rounded-xl bg-navyLight border border-white/15 focus:border-champagne outline-none text-sm text-ivory placeholder-ivory/50">
                         </div>
                         <a href="#catalogue" onclick="playSound('click')" class="min-h-[44px] px-6 py-2.5 rounded-xl bg-champagne hover:bg-champagneHover text-navy font-bold text-xs uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shrink-0">
                             <span>Voir les Résultats</span>
@@ -348,7 +357,7 @@
                     </div>
                     <h2 class="font-display text-3xl sm:text-5xl font-bold text-navy tracking-tight">Carte Interactive des Secteurs</h2>
                 </div>
-                <button onclick="selectDistrict('Tous')" id="reset-district-btn" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-white hover:bg-navy text-navy hover:text-ivory border border-mist text-xs font-semibold uppercase tracking-widest transition-colors self-start md:self-auto shadow-sm">
+                <button type="button" onclick="selectDistrict('Tous')" id="reset-district-btn" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-white hover:bg-navy text-navy hover:text-ivory border border-mist text-xs font-semibold uppercase tracking-widest transition-colors self-start md:self-auto shadow-sm">
                     <i class="fa-solid fa-layer-group mr-1.5 text-champagne"></i> Afficher tous les secteurs
                 </button>
             </div>
@@ -358,8 +367,8 @@
                 <!-- Carte (7 colonnes) -->
                 <div class="lg:col-span-7 atelier-panel rounded-2xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between min-h-[440px] shadow-sm">
                     <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-anthracite/80 mb-3 z-10">
-                        <span class="flex items-center gap-2 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-champagne"></span> Cliquez sur un repère pour ouvrir la fiche détaillée</span>
-                        <span class="font-mono text-[11px] font-semibold text-navy">Dinasty 8 &bull; ATLAS</span>
+                        <span class="flex items-center gap-2 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-champagne"></span> Cliquez sur un repère pour ouvrir la fiche ou sur la carte pour zoomer</span>
+                        <span class="font-mono text-[11px] font-semibold text-navy">DYNASTY 8 &bull; ATLAS</span>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5 pb-3 border-b border-mist text-xs font-medium text-anthracite">
@@ -375,11 +384,11 @@
                     </div>
 
                     <div id="map-box" class="relative w-full min-h-[280px] rounded-xl overflow-hidden border border-mist bg-navy select-none">
-                        <img id="map-img" alt="Carte immobilière" class="w-full block" draggable="false">
+                        <img id="map-img" alt="Carte immobilière" class="w-full block transition-transform duration-150" draggable="false">
                         <div id="map-empty" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-ivory/80 p-6">
                             Image de carte introuvable : placez le fichier de carte configuré à côté du site.
                         </div>
-                        <div id="map-pins"></div>
+                        <div id="map-pins" class="transition-transform duration-150"></div>
                     </div>
                 </div>
 
@@ -397,7 +406,7 @@
                         </div>
 
                         <p id="district-panel-desc" class="text-sm text-anthracite/85 leading-relaxed mb-6">
-                            Vue d'ensemble du portefeuille immobilier Dinasty 8. Sélectionnez un repère sur la carte ou un secteur ci-dessous pour filtrer les annonces.
+                            Vue d'ensemble du portefeuille immobilier Dynasty 8. Sélectionnez un repère sur la carte ou un secteur ci-dessous pour filtrer les annonces.
                         </p>
 
                         <!-- Indicateurs Sectoriels -->
@@ -438,7 +447,7 @@
                     <div>
                         <span class="text-champagne text-xs font-mono font-semibold uppercase tracking-[0.22em] block mb-2">02 / PORTEFEUILLE IMMOBILIER</span>
                         <h2 class="font-display text-3xl sm:text-5xl font-bold text-navy tracking-tight">
-                            Collection <span id="active-district-label" class="text-champagne italic">Los Santos</span>
+                            Collection <span id="active-district-label" class="text-champagne italic">San Andreas</span>
                         </h2>
                     </div>
                     <p class="text-xs sm:text-sm text-anthracite/75 max-w-md">Affinez votre recherche par statut, transaction ou budget, puis ouvrez la fiche d'un bien pour préparer une visite.</p>
@@ -491,7 +500,7 @@
                 <i class="fa-solid fa-building-circle-xmark text-4xl text-anthracite/35 mb-3"></i>
                 <h3 class="font-display text-2xl font-bold text-navy">Aucune propriété trouvée</h3>
                 <p class="text-sm text-anthracite/75 mt-1">Modifiez vos critères de recherche ou réinitialisez le secteur sur la carte.</p>
-                <button onclick="resetAllFilters()" class="mt-5 min-h-[44px] px-6 py-3 rounded-xl bg-navy hover:bg-navyLight text-ivory font-semibold text-xs uppercase tracking-wider transition-colors">Réinitialiser les filtres</button>
+                <button type="button" onclick="resetAllFilters()" class="mt-5 min-h-[44px] px-6 py-3 rounded-xl bg-navy hover:bg-navyLight text-ivory font-semibold text-xs uppercase tracking-wider transition-colors">Réinitialiser les filtres</button>
             </div>
         </section>
 
@@ -509,7 +518,7 @@
                         </div>
 
                         <h2 class="font-display text-3xl sm:text-5xl font-bold text-navy leading-[1.08]">
-                            Rejoignez la Maison <span class="text-champagne italic">Dinasty 8</span>
+                            Rejoignez la Maison <span class="text-champagne italic">Dynasty 8</span>
                         </h2>
 
                         <p class="text-anthracite/80 text-sm sm:text-base leading-relaxed">
@@ -618,7 +627,7 @@
     <footer class="bg-navy text-ivory/80 border-t border-champagne/25 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
             <div class="flex items-center gap-3">
-                <span class="font-display font-bold text-2xl text-ivory">Dinasty <span class="text-champagne">8</span> IMMO</span>
+                <span class="font-display font-bold text-2xl text-ivory">DYNASTY <span class="text-champagne">8</span> IMMO</span>
                 <span class="text-ivory/50">&bull;</span>
                 <span>Maison Immobilière &amp; Propriétés d'Exception</span>
             </div>
@@ -636,8 +645,8 @@
                 <!-- Colonne Gauche : Galerie Multi-Photos -->
                 <div class="lg:col-span-6 bg-navy flex flex-col justify-between relative">
                     <div class="relative h-64 sm:h-80 lg:h-full min-h-[290px]">
-                        <img id="modal-main-img" src="" alt="Bien" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/35"></div>
+                        <img id="modal-main-img" src="" alt="Bien" title="Cliquer pour zoomer en plein écran" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/35 pointer-events-none"></div>
 
                         <div id="modal-status-badge" class="absolute top-4 left-4"></div>
 
@@ -654,7 +663,7 @@
                                 <p id="modal-district" class="text-xs font-mono font-semibold uppercase tracking-widest text-champagne"></p>
                                 <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-navy mt-0.5 leading-tight"></h3>
                             </div>
-                            <button onclick="closePropertyModal()" aria-label="Fermer la fiche" class="w-11 h-11 rounded-xl bg-ivory hover:bg-mist text-navy flex items-center justify-center shrink-0 border border-mist">
+                            <button type="button" onclick="closePropertyModal()" aria-label="Fermer la fiche" class="w-11 h-11 rounded-xl bg-ivory hover:bg-mist text-navy flex items-center justify-center shrink-0 border border-mist">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
@@ -684,7 +693,7 @@
                     </div>
 
                     <!-- Bouton Action RDV -->
-                    <button onclick="copyAppointmentMessage()" onmouseenter="playSound('hover')" class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-navy hover:bg-navyLight text-ivory font-bold text-xs sm:text-sm uppercase tracking-wider shadow transition-colors flex items-center justify-center gap-2.5">
+                    <button type="button" onclick="copyAppointmentMessage()" onmouseenter="playSound('hover')" class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-navy hover:bg-navyLight text-ivory font-bold text-xs sm:text-sm uppercase tracking-wider shadow transition-colors flex items-center justify-center gap-2.5">
                         <i class="fa-solid fa-clipboard-check text-champagne text-base"></i>
                         <span>Copier la Fiche de Demande / Visite</span>
                     </button>
@@ -694,9 +703,60 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- VISIONNEUSE ZOOM & PANORAMIQUE (PHOTOS & CARTE) -->
+    <!-- ========================================== -->
+    <div id="d8-lightbox-modal" role="dialog" aria-modal="true" aria-label="Visionneuse haute précision" class="fixed inset-0 z-[70] hidden bg-[#101B2B]/92 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6 select-none">
+        <div class="flex items-center justify-between gap-3 bg-[#192942]/95 border border-[#C6A66B]/35 rounded-2xl px-4 py-3 text-[#F8F7F4] shadow-xl">
+            <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-[#C6A66B]">Inspection Visuelle &bull; Zoom &amp; Déplacement</p>
+                <h4 id="d8-lb-title" class="font-display text-lg sm:text-xl font-bold truncate">Aperçu</h4>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" onclick="d8ZoomStep(-0.35)" aria-label="Dézoomer" class="min-w-10 min-h-10 px-2.5 rounded-xl bg-[#101B2B] hover:bg-white/10 border border-white/15 text-[#F8F7F4] text-xs font-bold">
+                    <i class="fa-solid fa-magnifying-glass-minus text-[#C6A66B]"></i>
+                </button>
+                <button type="button" onclick="d8ResetZoom()" id="d8-lb-zoom-label" title="Réinitialiser le zoom" class="min-w-14 min-h-10 px-2.5 rounded-xl bg-[#101B2B] hover:bg-white/10 border border-[#C6A66B]/40 text-[#C6A66B] text-xs font-bold tabular-nums">
+                    100%
+                </button>
+                <button type="button" onclick="d8ZoomStep(0.35)" aria-label="Zoomer" class="min-w-10 min-h-10 px-2.5 rounded-xl bg-[#101B2B] hover:bg-white/10 border border-white/15 text-[#F8F7F4] text-xs font-bold">
+                    <i class="fa-solid fa-magnifying-glass-plus text-[#C6A66B]"></i>
+                </button>
+                <button type="button" onclick="closeD8Lightbox()" aria-label="Fermer la visionneuse" class="min-w-10 min-h-10 px-3 rounded-xl bg-[#C6A66B] hover:bg-[#B39154] text-[#101B2B] text-xs font-bold ml-1">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="d8-lb-stage" onwheel="d8HandleWheel(event)" onpointerdown="d8StartPan(event)" onpointermove="d8MovePan(event)" onpointerup="d8EndPan(event)" onpointercancel="d8EndPan(event)" ondblclick="d8ToggleDoubleZoom(event)" class="relative flex-1 my-3 rounded-2xl bg-[#101B2B] border border-[#EAECEF]/15 overflow-hidden flex items-center justify-center touch-none cursor-grab active:cursor-grabbing">
+            <div id="d8-lb-transform" class="relative inline-block will-change-transform" style="transform: translate(0px, 0px) scale(1); transform-origin: center center;">
+                <img id="d8-lb-img" src="" alt="" draggable="false" class="max-h-[70vh] max-w-[90vw] w-auto h-auto object-contain block rounded-lg shadow-2xl">
+                <div id="d8-lb-pins" class="hidden absolute inset-0 pointer-events-none"></div>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#192942]/95 border border-white/10 rounded-2xl px-4 py-2.5 text-xs text-[#F8F7F4]/80">
+            <div id="d8-lb-thumbs" class="flex items-center gap-2 overflow-x-auto max-w-full"></div>
+            <div class="flex items-center gap-3 shrink-0 text-[11px] text-[#F8F7F4]/65">
+                <span><i class="fa-solid fa-mouse text-[#C6A66B] mr-1"></i>Molette ou double-clic pour zoomer</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-hand text-[#C6A66B] mr-1"></i>Glisser pour déplacer</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- JAVASCRIPT : CATALOGUE, CARTE, MODALE, CV  -->
     <!-- ========================================== -->
     <script>
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         // --- 1. AUDIO D'INTERFACE SUBTIL ---
         let audioEnabled = true;
         let audioCtx = null;
@@ -772,7 +832,7 @@
         const DISTRICTS_INFO = {
             'Tous': {
                 tier: 'Île Complète',
-                desc: 'Vue d\'ensemble du portefeuille immobilier Dinasty 8. Sélectionnez un repère sur la carte ou un secteur ci-dessous pour filtrer les biens.',
+                desc: 'Vue d\'ensemble du portefeuille immobilier Dynasty 8. Sélectionnez un repère sur la carte ou un secteur ci-dessous pour filtrer les biens.',
             },
             'Vinewood Hills': {
                 tier: 'Prestige & Vue',
@@ -916,7 +976,7 @@
             githubToken: '',
             discordWebhook: '',
             mapImage: 'carte-gta5.jpg',
-            agencyContact: 'Direction Dinasty 8 Immo'
+            agencyContact: 'Direction Dynasty 8 Immo'
         };
         let selectedDistrict = 'Tous';
         let activeModalProperty = null;
@@ -925,12 +985,20 @@
         let discordStatus = null;
 
         window.addEventListener('DOMContentLoaded', async () => {
+            loadData();
             try {
-                const d = await (await fetch('catalogue.json', { cache: 'no-store' })).json();
-                properties = Array.isArray(d.properties) ? d.properties : [...DEFAULT_PROPERTIES];
-                if (d.settings) Object.assign(settings, d.settings);
+                const res = await fetch('catalogue.json', { cache: 'no-store' });
+                if (res.ok) {
+                    const d = await res.json();
+                    if (Array.isArray(d.properties) && d.properties.length > 0) {
+                        properties = d.properties;
+                    }
+                    if (d.settings) {
+                        settings = Object.assign(settings, d.settings);
+                    }
+                }
             } catch {
-                properties = [...DEFAULT_PROPERTIES];
+                // Repli propre sur DEFAULT_PROPERTIES / localStorage
             }
             updateGlobalStats();
             setMapImages();
@@ -946,9 +1014,11 @@
             const p = store.get('d8_v2_properties');
             const c = store.get('d8_v2_candidates');
             const s = store.get('d8_v2_settings');
-            properties = p ? JSON.parse(p) : [...DEFAULT_PROPERTIES];
-            candidates = c ? JSON.parse(c) : [];
-            if (s) settings = Object.assign(settings, JSON.parse(s));
+            try { properties = p ? JSON.parse(p) : [...DEFAULT_PROPERTIES]; } catch { properties = [...DEFAULT_PROPERTIES]; }
+            if (!Array.isArray(properties) || !properties.length) properties = [...DEFAULT_PROPERTIES];
+            try { candidates = c ? JSON.parse(c) : []; } catch { candidates = []; }
+            if (!Array.isArray(candidates)) candidates = [];
+            try { if (s) settings = Object.assign(settings, JSON.parse(s)); } catch {}
             updateGlobalStats();
         }
 
@@ -962,15 +1032,17 @@
         function updateGlobalStats() {
             const availableCount = properties.filter(p => p.status !== 'VENDU').length;
             const exclusiveCount = properties.filter(p => p.status === 'EXCLUSIVITÉ').length;
-            document.getElementById('hero-stat-available').textContent = availableCount;
-            document.getElementById('hero-stat-exclusive').textContent = exclusiveCount;
+            const availEl = document.getElementById('hero-stat-available');
+            const exclEl = document.getElementById('hero-stat-exclusive');
+            if (availEl) availEl.textContent = availableCount;
+            if (exclEl) exclEl.textContent = exclusiveCount;
             renderHeroFeatured();
             const ap = document.getElementById('admin-prop-count'); if (ap) ap.textContent = properties.length;
             const ac = document.getElementById('admin-cv-count'); if (ac) ac.textContent = candidates.length;
         }
 
         function formatUSD(val) {
-            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(val);
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(val) || 0);
         }
 
         function priceLabel(p) {
@@ -980,12 +1052,14 @@
         // --- 5. LOGIQUE CARTE DES SECTEURS ---
         function renderDistrictPills() {
             const container = document.getElementById('district-quick-pills');
+            if (!container) return;
             const districts = Object.keys(DISTRICTS_INFO);
-            container.innerHTML = districts.map(d => `
-                <button onclick="selectDistrict('${d}')" data-district-pill="${d}" class="min-h-[38px] px-3.5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider border transition-colors ${d === selectedDistrict ? 'bg-navy text-champagne border-navy' : 'bg-ivory text-anthracite border-mist hover:border-champagne'}">
-                    ${d}
-                </button>
-            `).join('');
+            container.innerHTML = districts.map(d => {
+                const safeD = escapeHTML(d);
+                return `<button type="button" onclick="selectDistrict('${safeD}')" data-district-pill="${safeD}" class="min-h-[38px] px-3.5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider border transition-colors ${d === selectedDistrict ? 'bg-navy text-champagne border-navy' : 'bg-ivory text-anthracite border-mist hover:border-champagne'}">
+                    ${safeD}
+                </button>`;
+            }).join('');
         }
 
         function selectDistrict(district, playAudio = true) {
@@ -998,13 +1072,13 @@
             document.getElementById('district-panel-title').textContent = district === 'Tous' ? 'Tous les quartiers' : district;
             document.getElementById('district-panel-tier').textContent = info.tier;
             document.getElementById('district-panel-desc').textContent = info.desc;
-            document.getElementById('active-district-label').textContent = district === 'Tous' ? 'Los Santos' : district;
+            document.getElementById('active-district-label').textContent = district === 'Tous' ? 'San Andreas' : district;
 
             const zoneProps = district === 'Tous' ? properties : properties.filter(p => p.district === district);
             document.getElementById('district-stat-count').textContent = zoneProps.length;
 
             const avgPrice = zoneProps.length > 0
-                ? Math.round(zoneProps.reduce((sum, item) => sum + item.price, 0) / zoneProps.length)
+                ? Math.round(zoneProps.reduce((sum, item) => sum + (Number(item.price) || 0), 0) / zoneProps.length)
                 : 0;
             document.getElementById('district-stat-avg').textContent = formatUSD(avgPrice);
 
@@ -1038,8 +1112,9 @@
             if (!box) return;
             box.innerHTML = list.filter(p => typeof p.x === 'number' && typeof p.y === 'number' && (p.status !== 'VENDU' || document.getElementById('map-show-sold')?.checked)).map(p => {
                 const c = p.status === 'VENDU' ? '#DC2626' : p.status === 'EXCLUSIVITÉ' ? '#C6A66B' : '#059669';
-                const t = `${p.title} — ${priceLabel(p)}`.replace(/"/g, '&quot;');
-                return `<button onclick="openPropertyModal('${p.id}')" onmouseenter="playSound('hover')" title="${t}" aria-label="${t}" class="group absolute w-11 h-11 -ml-[22px] -mt-[22px] flex items-center justify-center" style="left:${p.x}%;top:${p.y}%"><span class="relative pin-halo block w-5 h-5 rounded-full border-2 border-navy transition-transform group-hover:scale-125 group-focus-visible:scale-125" style="background:${c};color:${c};box-shadow:0 0 0 3px rgba(248,247,244,0.9)"></span></button>`;
+                const t = escapeHTML(`${p.title} — ${priceLabel(p)}`);
+                const safeId = escapeHTML(p.id);
+                return `<button type="button" onclick="openPropertyModal('${safeId}')" onmouseenter="playSound('hover')" title="${t}" aria-label="${t}" class="group absolute w-11 h-11 -ml-[22px] -mt-[22px] flex items-center justify-center" style="left:${p.x}%;top:${p.y}%"><span class="relative pin-halo block w-5 h-5 rounded-full border-2 border-navy transition-transform group-hover:scale-125 group-focus-visible:scale-125" style="background:${c};color:${c};box-shadow:0 0 0 3px rgba(248,247,244,0.9)"></span></button>`;
             }).join('');
         }
 
@@ -1074,7 +1149,7 @@
 
             let list = properties.filter(p => {
                 const matchDistrict = selectedDistrict === 'Tous' || p.district === selectedDistrict;
-                const matchQuery = p.title.toLowerCase().includes(query) || p.district.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
+                const matchQuery = (p.title || '').toLowerCase().includes(query) || (p.district || '').toLowerCase().includes(query) || (p.description || '').toLowerCase().includes(query);
                 const matchStatus = statusFilter === 'ALL'
                     ? true
                     : statusFilter === 'DISPONIBLE'
@@ -1093,6 +1168,8 @@
 
         function resetAllFilters() {
             document.getElementById('search-input').value = '';
+            const heroSearch = document.getElementById('hero-search-input');
+            if (heroSearch) heroSearch.value = '';
             document.getElementById('status-filter').value = 'ALL';
             document.getElementById('sort-select').value = 'newest';
             document.getElementById('budget-filter').value = 'ALL';
@@ -1132,18 +1209,23 @@
                 const isSold = prop.status === 'VENDU';
                 const drop = prop.oldPrice && prop.oldPrice > prop.price && !isSold;
                 const coverImg = (prop.images && prop.images[0]) ? prop.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80';
+                const safeId = escapeHTML(prop.id);
+                const safeTitle = escapeHTML(prop.title);
+                const safeDistrict = escapeHTML(prop.district);
+                const safeDesc = escapeHTML(prop.description);
+                const safeCover = escapeHTML(coverImg);
 
                 return `
                 <article onmouseenter="playSound('hover')" class="atelier-card rounded-2xl overflow-hidden flex flex-col justify-between group ${isSold ? 'opacity-75' : ''}">
                     <div>
                         <div class="relative aspect-[16/10] overflow-hidden bg-navy">
-                            <img src="${coverImg}" loading="lazy" alt="${prop.title}" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${isSold ? 'grayscale' : ''}">
+                            <img src="${safeCover}" loading="lazy" alt="${safeTitle}" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${isSold ? 'grayscale' : ''}">
                             <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/25"></div>
 
                             <div class="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-center">
                                 ${getStatusBadgeHTML(prop.status)}
                                 <span class="px-2.5 py-1 rounded-lg bg-navy/85 font-mono text-[11px] font-medium text-ivory/90 border border-white/15">
-                                    ${prop.id}
+                                    ${safeId}
                                 </span>
                             </div>
 
@@ -1157,7 +1239,7 @@
                             <div class="absolute bottom-3 left-4 right-4 flex justify-between items-end">
                                 <div class="flex flex-col">
                                     ${drop ? `<span class="text-xs text-ivory/75 line-through">${formatUSD(prop.oldPrice)}</span><span class="mb-1 w-fit px-2 py-0.5 rounded bg-red-700 text-white text-[11px] font-bold uppercase tracking-wider">Baisse -${Math.round((1 - prop.price / prop.oldPrice) * 100)}%</span>` : ''}
-                                    <span class="font-display text-2xl sm:text-3xl font-bold ${isSold ? 'text-ivory/65 line-through' : 'text-champagne'}">${priceLabel(prop)}</span>
+                                    <span class="font-display text-2xl sm:text-3xl font-bold ${isSold ? 'text-ivory/65 line-through' : 'text-champagne'}">${escapeHTML(priceLabel(prop))}</span>
                                 </div>
                                 ${prop.images && prop.images.length > 1 ? `<span class="text-xs font-medium bg-navy/85 px-2.5 py-1 rounded-lg text-ivory border border-white/15"><i class="fa-solid fa-images text-champagne mr-1"></i>${prop.images.length}</span>` : ''}
                             </div>
@@ -1165,20 +1247,20 @@
 
                         <div class="p-6">
                             <p class="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-champagne flex items-center gap-1.5 mb-1.5">
-                                <i class="fa-solid fa-location-dot"></i> ${prop.district}
+                                <i class="fa-solid fa-location-dot"></i> ${safeDistrict}
                             </p>
-                            <h3 class="font-display text-2xl font-bold text-navy group-hover:text-navyLight transition-colors line-clamp-1">${prop.title}</h3>
-                            <p class="text-sm text-anthracite/80 mt-2 line-clamp-2 leading-relaxed">${prop.description}</p>
+                            <h3 class="font-display text-2xl font-bold text-navy group-hover:text-navyLight transition-colors line-clamp-1">${safeTitle}</h3>
+                            <p class="text-sm text-anthracite/80 mt-2 line-clamp-2 leading-relaxed">${safeDesc}</p>
                         </div>
                     </div>
 
                     <div class="px-6 pb-6">
                         <div class="flex items-center justify-between gap-2 text-xs font-semibold text-anthracite mb-4 pt-3.5 border-t border-mist">
-                            <span class="px-3 py-1.5 rounded-lg bg-ivory border border-mist"><i class="fa-solid fa-bed text-champagne mr-1.5"></i>${prop.rooms} Chambres</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-ivory border border-mist"><i class="fa-solid fa-warehouse text-champagne mr-1.5"></i>${prop.garage} Places</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-ivory border border-mist"><i class="fa-solid fa-bed text-champagne mr-1.5"></i>${escapeHTML(prop.rooms)} Chambres</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-ivory border border-mist"><i class="fa-solid fa-warehouse text-champagne mr-1.5"></i>${escapeHTML(prop.garage)} Places</span>
                         </div>
 
-                        <button onclick="openPropertyModal('${prop.id}')" class="w-full min-h-[44px] py-3 rounded-xl ${isSold ? 'bg-ivory text-anthracite hover:bg-mist border border-mist' : 'bg-navy hover:bg-navyLight text-ivory'} font-semibold text-xs uppercase tracking-[0.15em] transition-colors flex items-center justify-center gap-2">
+                        <button type="button" onclick="openPropertyModal('${safeId}')" class="w-full min-h-[44px] py-3 rounded-xl ${isSold ? 'bg-ivory text-anthracite hover:bg-mist border border-mist' : 'bg-navy hover:bg-navyLight text-ivory'} font-semibold text-xs uppercase tracking-[0.15em] transition-colors flex items-center justify-center gap-2">
                             <span>${isSold ? 'Consulter l\'archive' : 'Découvrir le bien'}</span>
                             <i class="fa-solid fa-arrow-right text-champagne"></i>
                         </button>
@@ -1203,13 +1285,13 @@
             const thumbsContainer = document.getElementById('modal-thumbnails');
             if (imgs.length > 1) {
                 thumbsContainer.innerHTML = imgs.map((url, idx) => `
-                    <img src="${url}" onclick="switchModalImage('${url}', this)" alt="Aperçu ${idx + 1}" class="modal-thumb w-14 h-10 rounded-lg object-cover border-2 ${idx === 0 ? 'border-champagne' : 'border-white/50'} cursor-pointer hover:border-champagne transition-all">
+                    <img src="${escapeHTML(url)}" onclick="switchModalImage('${escapeHTML(url)}', this)" alt="Aperçu ${idx + 1}" class="modal-thumb w-14 h-10 rounded-lg object-cover border-2 ${idx === 0 ? 'border-champagne' : 'border-white/50'} cursor-pointer hover:border-champagne transition-all">
                 `).join('');
             } else {
                 thumbsContainer.innerHTML = '';
             }
 
-            document.getElementById('modal-district').textContent = `${prop.district} • Dinasty 8 IMMO`;
+            document.getElementById('modal-district').textContent = `${prop.district} • DYNASTY 8 IMMO`;
             document.getElementById('modal-title').textContent = prop.title;
             document.getElementById('modal-price').textContent = priceLabel(prop);
             document.getElementById('modal-price-label').textContent = prop.type === 'LOCATION' ? 'Loyer' : 'Prix Net Agence';
@@ -1249,7 +1331,7 @@
             if (!activeModalProperty) return;
             const p = activeModalProperty;
 
-            const msg = `DEMANDE DE VISITE — Dinasty 8 IMMO\n` +
+            const msg = `DEMANDE DE VISITE — DYNASTY 8 IMMO\n` +
                         `• Réf. Bien : ${p.id} — ${p.title}\n` +
                         `• Secteur : ${p.district}\n` +
                         `• Type : ${p.type === 'LOCATION' ? 'Location' : 'Achat'}\n` +
@@ -1320,7 +1402,7 @@
             if (btn) btn.disabled = true;
             try {
                 const clip = (t, n) => String(t).slice(0, n);
-                const content = `CANDIDATURE Dinasty 8 IMMO\nNom : ${clip(cv.name, 100)}\nContact : ${clip(cv.contact, 100)}\nPoste / Demande : ${cv.role}\nDisponibilités : ${clip(cv.availability, 150)}\nCV : ${link ? clip(link, 300) : (file ? 'Fichier joint' : 'Aucun')}\nMotivations :\n${clip(cv.motivation, 1000)}`;
+                const content = `CANDIDATURE DYNASTY 8 IMMO\nNom : ${clip(cv.name, 100)}\nContact : ${clip(cv.contact, 100)}\nPoste / Demande : ${cv.role}\nDisponibilités : ${clip(cv.availability, 150)}\nCV : ${link ? clip(link, 300) : (file ? 'Fichier joint' : 'Aucun')}\nMotivations :\n${clip(cv.motivation, 1000)}`;
                 const fd = new FormData();
                 fd.append('payload_json', JSON.stringify({ content, allowed_mentions: { parse: [] } }));
                 if (file) fd.append('files[0]', file, file.name);
@@ -1343,7 +1425,7 @@
             const link = document.getElementById('cv-link').value.trim();
             const motiv = document.getElementById('cv-motivation').value.trim() || '[Non renseigné]';
 
-            const ticket = `CANDIDATURE Dinasty 8 IMMO\n` +
+            const ticket = `CANDIDATURE DYNASTY 8 IMMO\n` +
                            `• Nom : ${name}\n` +
                            `• Contact : ${contact}\n` +
                            `• Poste / Demande : ${role}\n` +
@@ -1360,6 +1442,15 @@
         }
 
         document.addEventListener('keydown', e => {
+            const lb = document.getElementById('d8-lightbox-modal');
+            if (lb && !lb.classList.contains('hidden')) {
+                if (e.key === 'Escape') { e.preventDefault(); closeD8Lightbox(); }
+                else if (e.key === '+' || e.key === '=') { e.preventDefault(); d8ZoomStep(0.35); }
+                else if (e.key === '-') { e.preventDefault(); d8ZoomStep(-0.35); }
+                else if (e.key === '0') { e.preventDefault(); d8ResetZoom(); }
+                return;
+            }
+
             const m = document.getElementById('property-modal');
             if (!m) return;
             if (e.key === 'Tab' && !m.classList.contains('hidden')) {
@@ -1415,7 +1506,7 @@
                 info: 'fa-circle-info text-champagne'
             };
             el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs font-medium transition-all duration-300 ${colors[type]}`;
-            el.innerHTML = `<i class="fa-solid ${icons[type]} text-base shrink-0"></i><span>${msg}</span>`;
+            el.innerHTML = `<i class="fa-solid ${icons[type]} text-base shrink-0"></i><span>${escapeHTML(msg)}</span>`;
             container.appendChild(el);
             setTimeout(() => {
                 el.style.opacity = '0';
@@ -1432,6 +1523,286 @@
             }, { threshold: 0.08 });
             document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
         }
+    </script>
+
+    <!-- ========================================== -->
+    <!-- LOGIQUE ZOOM & PANORAMIQUE LIGHTBOX + CARTE -->
+    <!-- ========================================== -->
+    <script>
+    (function () {
+        const lbState = {
+            scale: 1,
+            minScale: 1,
+            maxScale: 5,
+            tx: 0,
+            ty: 0,
+            dragging: false,
+            startX: 0,
+            startY: 0,
+            moved: false,
+            items: [],
+            index: 0
+        };
+
+        function applyTransform() {
+            const el = document.getElementById('d8-lb-transform');
+            const label = document.getElementById('d8-lb-zoom-label');
+            if (el) {
+                el.style.transform = `translate(${lbState.tx}px, ${lbState.ty}px) scale(${lbState.scale})`;
+            }
+            if (label) {
+                label.textContent = `${Math.round(lbState.scale * 100)}%`;
+            }
+        }
+
+        function clampPan() {
+            const stage = document.getElementById('d8-lb-stage');
+            const img = document.getElementById('d8-lb-img');
+            if (!stage || !img) return;
+            const sRect = stage.getBoundingClientRect();
+            const baseW = img.clientWidth || sRect.width * 0.7;
+            const baseH = img.clientHeight || sRect.height * 0.7;
+            const maxX = Math.max(0, (baseW * lbState.scale - sRect.width) / 2 + 80);
+            const maxY = Math.max(0, (baseH * lbState.scale - sRect.height) / 2 + 80);
+            lbState.tx = Math.min(maxX, Math.max(-maxX, lbState.tx));
+            lbState.ty = Math.min(maxY, Math.max(-maxY, lbState.ty));
+        }
+
+        window.d8ResetZoom = function () {
+            lbState.scale = 1;
+            lbState.tx = 0;
+            lbState.ty = 0;
+            applyTransform();
+        };
+
+        window.d8ZoomStep = function (delta, clientX, clientY) {
+            const stage = document.getElementById('d8-lb-stage');
+            const prevScale = lbState.scale;
+            const nextScale = Math.min(lbState.maxScale, Math.max(lbState.minScale, Number((prevScale + delta).toFixed(2))));
+            if (nextScale === prevScale) return;
+
+            if (stage && typeof clientX === 'number' && typeof clientY === 'number') {
+                const rect = stage.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2 + lbState.tx;
+                const cy = rect.top + rect.height / 2 + lbState.ty;
+                const ratio = nextScale / prevScale;
+                lbState.tx = (clientX - cx) * (1 - ratio) + lbState.tx;
+                lbState.ty = (clientY - cy) * (1 - ratio) + lbState.ty;
+            }
+
+            lbState.scale = nextScale;
+            if (nextScale === 1) {
+                lbState.tx = 0;
+                lbState.ty = 0;
+            } else {
+                clampPan();
+            }
+            applyTransform();
+        };
+
+        window.d8HandleWheel = function (e) {
+            e.preventDefault();
+            const step = e.deltaY < 0 ? 0.3 : -0.3;
+            d8ZoomStep(step, e.clientX, e.clientY);
+        };
+
+        window.d8ToggleDoubleZoom = function (e) {
+            if (lbState.scale > 1.05) {
+                d8ResetZoom();
+            } else {
+                d8ZoomStep(1.5, e.clientX, e.clientY);
+            }
+        };
+
+        window.d8StartPan = function (e) {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            lbState.dragging = true;
+            lbState.moved = false;
+            lbState.startX = e.clientX - lbState.tx;
+            lbState.startY = e.clientY - lbState.ty;
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+        };
+
+        window.d8MovePan = function (e) {
+            if (!lbState.dragging) return;
+            const nx = e.clientX - lbState.startX;
+            const ny = e.clientY - lbState.startY;
+            if (Math.abs(nx - lbState.tx) > 3 || Math.abs(ny - lbState.ty) > 3) {
+                lbState.moved = true;
+            }
+            lbState.tx = nx;
+            lbState.ty = ny;
+            clampPan();
+            applyTransform();
+        };
+
+        window.d8EndPan = function (e) {
+            if (!lbState.dragging) return;
+            lbState.dragging = false;
+            try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+        };
+
+        function renderThumbs() {
+            const container = document.getElementById('d8-lb-thumbs');
+            if (!container) return;
+            if (lbState.items.length <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            container.innerHTML = lbState.items.map((item, idx) => `
+                <button type="button" onclick="d8SelectLightboxItem(${idx})" class="w-12 h-9 rounded-lg overflow-hidden border-2 shrink-0 ${idx === lbState.index ? 'border-[#C6A66B]' : 'border-white/25 opacity-65 hover:opacity-100'}">
+                    <img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.label || 'Photo')}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+        }
+
+        window.d8SelectLightboxItem = function (idx) {
+            if (!lbState.items[idx]) return;
+            lbState.index = idx;
+            const current = lbState.items[idx];
+            const img = document.getElementById('d8-lb-img');
+            const title = document.getElementById('d8-lb-title');
+            const pinsEl = document.getElementById('d8-lb-pins');
+            if (img) {
+                img.src = current.src;
+                img.alt = current.label || 'Aperçu';
+            }
+            if (title) {
+                title.textContent = current.label || `Visuel ${idx + 1}/${lbState.items.length}`;
+            }
+            if (pinsEl) {
+                if (current.pinsHtml) {
+                    pinsEl.innerHTML = current.pinsHtml;
+                    pinsEl.classList.remove('hidden');
+                } else {
+                    pinsEl.innerHTML = '';
+                    pinsEl.classList.add('hidden');
+                }
+            }
+            renderThumbs();
+            d8ResetZoom();
+        };
+
+        window.openD8Lightbox = function (items, startIndex = 0) {
+            const list = Array.isArray(items) && items.length ? items : [];
+            if (!list.length || !list[0].src) return;
+            lbState.items = list;
+            const modal = document.getElementById('d8-lightbox-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            d8SelectLightboxItem(Math.min(Math.max(0, startIndex), list.length - 1));
+        };
+
+        window.closeD8Lightbox = function () {
+            const modal = document.getElementById('d8-lightbox-modal');
+            if (modal) modal.classList.add('hidden');
+            d8ResetZoom();
+        };
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, input, select, textarea, label')) {
+                return;
+            }
+
+            const modalMainImg = e.target.closest('#modal-main-img');
+            if (modalMainImg && typeof activeModalProperty !== 'undefined' && activeModalProperty) {
+                const imgs = (activeModalProperty.images && activeModalProperty.images.length)
+                    ? activeModalProperty.images
+                    : [modalMainImg.src];
+                const currentIdx = Math.max(0, imgs.findIndex(u => u === modalMainImg.src));
+                openD8Lightbox(
+                    imgs.map((src, i) => ({ src, label: `${activeModalProperty.title} (${i + 1}/${imgs.length})` })),
+                    currentIdx
+                );
+                return;
+            }
+
+            const previewImg = e.target.closest('#prop-images-preview img');
+            if (previewImg && previewImg.src) {
+                const container = document.getElementById('prop-images-preview');
+                const allImgs = container ? [...container.querySelectorAll('img')].filter(img => img.src) : [previewImg];
+                const startIndex = Math.max(0, allImgs.indexOf(previewImg));
+                openD8Lightbox(
+                    allImgs.map((img, i) => ({ src: img.src, label: `Aperçu photo (${i + 1}/${allImgs.length})` })),
+                    startIndex
+                );
+                return;
+            }
+
+            const adminListImg = e.target.closest('#admin-properties-list img');
+            if (adminListImg && adminListImg.src) {
+                openD8Lightbox([{ src: adminListImg.src, label: adminListImg.alt || 'Visuel du bien' }], 0);
+                return;
+            }
+
+            const mapImg = e.target.closest('#map-img, #pick-img');
+            if (mapImg && mapImg.src && !mapImg.classList.contains('hidden')) {
+                const isPick = mapImg.id === 'pick-img';
+                const pinsSource = isPick ? document.getElementById('pick-dot') : document.getElementById('map-pins');
+                const pinsHtml = pinsSource ? pinsSource.outerHTML : '';
+                openD8Lightbox([{
+                    src: mapImg.src,
+                    label: isPick ? 'Mini-Carte — Repère de placement' : 'Carte Interactive — Vue détaillée',
+                    pinsHtml
+                }], 0);
+            }
+        });
+
+        function attachInlineZoom(boxId) {
+            const box = document.getElementById(boxId);
+            if (!box) return;
+            let scale = 1, ox = 0, oy = 0, panning = false, sx = 0, sy = 0;
+
+            function apply() {
+                const img = box.querySelector('img');
+                const pins = box.querySelector('#map-pins');
+                const stage = box.querySelector('#pick-stage');
+                const t = `translate(${ox}px, ${oy}px) scale(${scale})`;
+                if (stage) {
+                    stage.style.transformOrigin = 'center center';
+                    stage.style.transform = t;
+                } else {
+                    if (img) { img.style.transformOrigin = 'center center'; img.style.transform = t; }
+                    if (pins) { pins.style.transformOrigin = 'center center'; pins.style.transform = t; }
+                }
+            }
+
+            box.addEventListener('wheel', (e) => {
+                if (!e.ctrlKey && !e.metaKey && !e.shiftKey) return;
+                e.preventDefault();
+                scale = Math.min(4, Math.max(1, Number((scale + (e.deltaY < 0 ? 0.35 : -0.35)).toFixed(2))));
+                if (scale === 1) { ox = 0; oy = 0; }
+                apply();
+            }, { passive: false });
+
+            box.addEventListener('pointerdown', (e) => {
+                if (scale <= 1 || e.target.closest('button')) return;
+                panning = true;
+                sx = e.clientX - ox;
+                sy = e.clientY - oy;
+            });
+
+            box.addEventListener('pointermove', (e) => {
+                if (!panning) return;
+                ox = e.clientX - sx;
+                oy = e.clientY - sy;
+                apply();
+            });
+
+            window.addEventListener('pointerup', () => { panning = false; });
+            box.addEventListener('dblclick', (e) => {
+                if (e.target.closest('button')) return;
+                scale = scale > 1 ? 1 : 2;
+                if (scale === 1) { ox = 0; oy = 0; }
+                apply();
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            attachInlineZoom('map-box');
+            attachInlineZoom('pick-box');
+        });
+    })();
     </script>
 </body>
 </html>
