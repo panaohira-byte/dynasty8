@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DYNASTY 8 IMMO — Maison Immobilière &amp; Propriétés d'Exception</title>
-    <meta name="description" content="Dynasty 8 Immo : sélection de résidences d'exception, cartographie interactive des secteurs, achat, location et recrutement.">
+    <meta name="description" content="Dynasty 8 Immo : sélection de résidences d'exception, cartographie interactive des secteurs, achat, location et contact.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Dynasty 8 Immo — Maison Immobilière &amp; Propriétés d'Exception">
     <meta property="og:description" content="Explorez les propriétés disponibles sur la carte interactive, affinez votre sélection et prenez rendez-vous avec Dynasty 8 Immo.">
@@ -121,6 +121,17 @@
             animation: pinHalo 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
         }
 
+        /* Bouton contact : relief + reflet au survol */
+        .contact-btn { position: relative; overflow: hidden; }
+        .contact-btn::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(110deg, transparent 30%, rgba(198,166,107,0.28) 50%, transparent 70%);
+            transform: translateX(-120%); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -14px rgba(16,27,43,0.55); }
+        .contact-btn:hover::after { transform: translateX(120%); }
+        .contact-btn:active { transform: translateY(0); }
+
         /* Révélation au défilement */
         .reveal {
             opacity: 0;
@@ -134,10 +145,7 @@
 
         /* Curseurs d'inspection visuelle */
         #modal-main-img,
-        #map-img,
-        #pick-img,
-        #prop-images-preview img,
-        #admin-properties-list img {
+        #map-img {
             cursor: zoom-in;
         }
 
@@ -194,14 +202,14 @@
                     <a href="#catalogue" onclick="switchView('public'); playSound('click')" class="text-xs font-semibold uppercase tracking-[0.16em] text-ivory/80 hover:text-champagne transition-colors flex items-center gap-2">
                         <span class="font-mono text-[10px] text-champagne">02</span> Collection
                     </a>
-                    <a href="#recrutement" onclick="switchView('public'); playSound('click')" class="text-xs font-semibold uppercase tracking-[0.16em] text-ivory/80 hover:text-champagne transition-colors flex items-center gap-2">
-                        <span class="font-mono text-[10px] text-champagne">03</span> Carrières &amp; Contact
+                    <a href="#contact" onclick="switchView('public'); playSound('click')" class="text-xs font-semibold uppercase tracking-[0.16em] text-ivory/80 hover:text-champagne transition-colors flex items-center gap-2">
+                        <span class="font-mono text-[10px] text-champagne">03</span> Contact
                     </a>
                 </nav>
 
                 <!-- Actions Droite -->
                 <div class="flex items-center gap-2.5">
-                    <a href="#recrutement" onclick="playSound('click')" class="hidden lg:inline-flex min-h-[44px] px-5 py-2.5 rounded-xl bg-champagne hover:bg-champagneHover text-navy font-bold text-xs uppercase tracking-[0.14em] transition-colors items-center gap-2">
+                    <a href="#contact" onclick="playSound('click')" class="hidden lg:inline-flex min-h-[44px] px-5 py-2.5 rounded-xl bg-champagne hover:bg-champagneHover text-navy font-bold text-xs uppercase tracking-[0.14em] transition-colors items-center gap-2">
                         <span>Prendre Contact</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                     </a>
@@ -221,7 +229,7 @@
         <div id="mobile-menu" class="hidden md:hidden bg-navy border-t border-champagne/20 px-4 py-4 space-y-2">
             <a href="#radar-map" onclick="switchView('public'); toggleMobileMenu()" class="block px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-widest text-ivory hover:bg-navyLight">01 &bull; Carte Interactive des Secteurs</a>
             <a href="#catalogue" onclick="switchView('public'); toggleMobileMenu()" class="block px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-widest text-ivory hover:bg-navyLight">02 &bull; Collection Immobilière</a>
-            <a href="#recrutement" onclick="switchView('public'); toggleMobileMenu()" class="block px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-widest text-ivory hover:bg-navyLight">03 &bull; Carrières &amp; Contact</a>
+            <a href="#contact" onclick="switchView('public'); toggleMobileMenu()" class="block px-3.5 py-3 rounded-xl text-xs font-semibold uppercase tracking-widest text-ivory hover:bg-navyLight">03 &bull; Contact</a>
         </div>
     </header>
 
@@ -272,16 +280,16 @@
                         </div>
 
                         <!-- Indicateurs Clés -->
-                        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/15 max-w-lg">
-                            <div>
+                        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/15 max-w-lg" id="hero-stats">
+                            <div id="hero-stat-available-wrap">
                                 <p class="font-display text-3xl sm:text-4xl font-bold text-ivory leading-none" id="hero-stat-available">0</p>
                                 <p class="text-[11px] text-ivory/70 uppercase tracking-[0.16em] font-medium mt-1.5">Biens Disponibles</p>
                             </div>
-                            <div class="border-l border-white/15 pl-6">
+                            <div class="border-l border-white/15 pl-6" id="hero-stat-exclusive-wrap">
                                 <p class="font-display text-3xl sm:text-4xl font-bold text-champagne leading-none" id="hero-stat-exclusive">0</p>
                                 <p class="text-[11px] text-ivory/70 uppercase tracking-[0.16em] font-medium mt-1.5">Exclusivités</p>
                             </div>
-                            <div class="border-l border-white/15 pl-6">
+                            <div class="border-l border-white/15 pl-6" id="hero-stat-sectors-wrap">
                                 <p class="font-display text-3xl sm:text-4xl font-bold text-ivory leading-none">7</p>
                                 <p class="text-[11px] text-ivory/70 uppercase tracking-[0.16em] font-medium mt-1.5">Secteurs Couverts</p>
                             </div>
@@ -326,7 +334,7 @@
             </div>
 
             <!-- Barre de Recherche Rapide Ancrée en Bas du Hero -->
-            <div class="relative z-10 w-full border-t border-white/15 bg-navy/90 backdrop-blur-md">
+            <div id="hero-search-bar" class="relative z-10 w-full border-t border-white/15 bg-navy/90 backdrop-blur-md">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
                     <form onsubmit="event.preventDefault(); document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                         <div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-champagne shrink-0 px-1">
@@ -335,7 +343,7 @@
                         </div>
                         <div class="relative flex-1">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ivory/50 text-xs"></i>
-                            <input type="text" id="hero-search-input" aria-label="Recherche rapide de propriété" oninput="document.getElementById('search-input').value = this.value; filterProperties();" placeholder="Saisissez un secteur, un nom de résidence ou un équipement..." class="w-full min-h-[44px] pl-9 pr-4 py-2 rounded-xl bg-navyLight border border-white/15 focus:border-champagne outline-none text-sm text-ivory placeholder-ivory/50">
+                            <input type="text" id="hero-search-input" aria-label="Recherche rapide de propriété" oninput="const s = document.getElementById('search-input'); if (s && s.value !== this.value) s.value = this.value; filterProperties();" placeholder="Saisissez un secteur, un nom de résidence ou un équipement..." class="w-full min-h-[44px] pl-9 pr-4 py-2 rounded-xl bg-navyLight border border-white/15 focus:border-champagne outline-none text-sm text-ivory placeholder-ivory/50">
                         </div>
                         <a href="#catalogue" onclick="playSound('click')" class="min-h-[44px] px-6 py-2.5 rounded-xl bg-champagne hover:bg-champagneHover text-navy font-bold text-xs uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shrink-0">
                             <span>Voir les Résultats</span>
@@ -388,7 +396,7 @@
                         <div id="map-empty" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-ivory/80 p-6">
                             Image de carte introuvable : placez le fichier de carte configuré à côté du site.
                         </div>
-                        <div id="map-pins" class="transition-transform duration-150"></div>
+                        <div id="map-pins" class="absolute inset-0 pointer-events-none transition-transform duration-150"></div>
                     </div>
                 </div>
 
@@ -406,7 +414,7 @@
                         </div>
 
                         <p id="district-panel-desc" class="text-sm text-anthracite/85 leading-relaxed mb-6">
-                            Vue d'ensemble du portefeuille immobilier Dynasty 8. Sélectionnez un repère sur la carte ou un secteur ci-dessous pour filtrer les annonces.
+                            Vue d'ensemble du portefeuille immobilier Dynasty 8. Sélectionnez un repère sur la carte ou un secteur ci-dessous pour filtrer les biens.
                         </p>
 
                         <!-- Indicateurs Sectoriels -->
@@ -430,7 +438,7 @@
 
                     <div class="pt-6 mt-6 border-t border-mist">
                         <a href="#catalogue" onclick="playSound('click')" class="w-full min-h-[46px] py-3.5 rounded-xl bg-navy hover:bg-navyLight text-ivory font-semibold text-xs uppercase tracking-widest transition-colors flex items-center justify-center gap-2.5">
-                            <span>Consulter les annonces correspondantes</span>
+                            <span>Consulter la collection</span>
                             <i class="fa-solid fa-arrow-down text-champagne"></i>
                         </a>
                     </div>
@@ -454,11 +462,11 @@
                 </div>
 
                 <!-- Barre de Filtres Unifiée -->
-                <div class="atelier-panel rounded-2xl p-4 shadow-sm">
+                <div id="catalogue-filters" class="atelier-panel rounded-2xl p-4 shadow-sm">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                         <div class="relative lg:col-span-1">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-anthracite/50 text-xs"></i>
-                            <input type="text" id="search-input" oninput="filterProperties()" placeholder="Mot-clé, quartier, garage..." class="w-full min-h-[44px] pl-9 pr-4 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-sm text-navy placeholder-anthracite/50">
+                            <input type="text" id="search-input" oninput="const hs = document.getElementById('hero-search-input'); if (hs && hs.value !== this.value) hs.value = this.value; filterProperties();" placeholder="Mot-clé, quartier, garage..." class="w-full min-h-[44px] pl-9 pr-4 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-sm text-navy placeholder-anthracite/50">
                         </div>
 
                         <select id="status-filter" onchange="filterProperties(); playSound('click')" aria-label="Filtrer par statut" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-sm text-navy font-medium">
@@ -495,7 +503,20 @@
             <!-- Grille des Cartes Immobilières -->
             <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
-            <!-- État Vide -->
+            <!-- Catalogue vide : aucune annonce publiée -->
+            <div id="catalogue-empty" class="hidden atelier-panel rounded-2xl p-12 sm:p-16 text-center shadow-sm">
+                <div class="mx-auto w-16 h-16 rounded-2xl bg-navy text-champagne flex items-center justify-center mb-5 border border-champagne/40">
+                    <i class="fa-solid fa-house-chimney text-2xl"></i>
+                </div>
+                <h3 class="font-display text-3xl font-bold text-navy">Aucune annonce pour le moment</h3>
+                <p class="text-sm text-anthracite/75 mt-2 max-w-md mx-auto leading-relaxed">Notre collection est en cours de préparation. Revenez bientôt ou contactez-nous pour être informé des prochaines propriétés.</p>
+                <a href="#contact" onclick="playSound('click')" class="mt-6 inline-flex min-h-[46px] px-7 py-3 rounded-xl bg-navy hover:bg-navyLight text-ivory font-semibold text-xs uppercase tracking-[0.15em] transition-colors items-center gap-2.5">
+                    <span>Nous contacter</span>
+                    <i class="fa-solid fa-arrow-right text-champagne"></i>
+                </a>
+            </div>
+
+            <!-- État Vide (filtres sans résultat) -->
             <div id="no-results" class="hidden atelier-panel rounded-2xl p-12 text-center shadow-sm">
                 <i class="fa-solid fa-building-circle-xmark text-4xl text-anthracite/35 mb-3"></i>
                 <h3 class="font-display text-2xl font-bold text-navy">Aucune propriété trouvée</h3>
@@ -505,116 +526,55 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- 03 / CARRIÈRES, COLLABORATIONS & CONTACT   -->
+        <!-- 03 / CONTACT                              -->
         <!-- ========================================== -->
-        <section id="recrutement" class="py-16 lg:py-24 border-t border-mist bg-white reveal">
+        <section id="contact" class="py-16 lg:py-24 border-t border-mist bg-white reveal">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-                    <!-- Présentation Maison & Engagements -->
-                    <div class="lg:col-span-5 space-y-6">
+                    <!-- Texte -->
+                    <div class="lg:col-span-6 space-y-6">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory border border-champagne/45 text-navy text-xs font-mono font-semibold uppercase tracking-widest">
-                            <span>03 / CARRIÈRES &amp; CONTACT</span>
+                            <span>03 / CONTACT</span>
                         </div>
 
-                        <h2 class="font-display text-3xl sm:text-5xl font-bold text-navy leading-[1.08]">
-                            Rejoignez la Maison <span class="text-champagne italic">Dynasty 8</span>
+                        <h2 class="font-display text-4xl sm:text-6xl font-bold text-navy leading-[1.05] tracking-tight">
+                            Parlons de votre <span class="text-champagne italic">projet</span>
                         </h2>
 
-                        <p class="text-anthracite/80 text-sm sm:text-base leading-relaxed">
-                            Vous souhaitez intégrer notre équipe de conseillers, proposer un partenariat ou transmettre une demande particulière ? Complétez le formulaire et joignez votre CV ou portfolio pour un suivi direct par la direction.
+                        <p class="text-anthracite/80 text-base sm:text-lg leading-relaxed max-w-lg">
+                            Une question sur un bien, une demande de visite ou un projet particulier&nbsp;? Rejoignez-nous sur Discord et écrivez-nous directement.
                         </p>
 
-                        <div class="space-y-3.5 pt-2">
-                            <div class="p-5 rounded-2xl bg-ivory border border-mist flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-navy text-champagne flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-handshake"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-display font-bold text-navy text-xl">Accompagnement &amp; Rémunération</h4>
-                                    <p class="text-xs sm:text-sm text-anthracite/75 mt-1 leading-relaxed">Un cadre structuré, des outils dédiés et une valorisation sur l'ensemble des transactions conclues.</p>
-                                </div>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-ivory border border-mist flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-navy text-champagne flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-key"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-display font-bold text-navy text-xl">Portefeuille &amp; Visites Privées</h4>
-                                    <p class="text-xs sm:text-sm text-anthracite/75 mt-1 leading-relaxed">Mise en valeur éditoriale des biens, suivi rigoureux des acquéreurs et coordination sur mesure.</p>
-                                </div>
-                            </div>
+                        <div class="flex flex-wrap gap-3.5 pt-2">
+                            <a id="discord-link" href="#contact" target="_blank" rel="noopener noreferrer" onmouseenter="playSound('hover')" class="contact-btn min-h-[52px] px-8 py-3.5 rounded-xl bg-navy hover:bg-navyLight text-ivory font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-xl transition-all flex items-center gap-3">
+                                <i class="fa-brands fa-discord text-champagne text-lg"></i>
+                                <span>Rejoindre le Discord</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-champagne"></i>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Formulaire de Candidature / Dossier -->
-                    <div class="lg:col-span-7 bg-ivory rounded-2xl p-6 sm:p-9 border border-mist shadow-sm">
-                        <div class="border-b border-mist pb-4 mb-6">
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy">Transmettre votre Dossier</h3>
-                            <p class="text-xs sm:text-sm text-anthracite/75 mt-1">Renseignez vos coordonnées et joignez votre CV (PDF, image ou lien).</p>
-                        </div>
-
-                        <form id="cv-form" onsubmit="handleCVSubmit(event)" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="cv-name" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Nom &amp; Prénom *</label>
-                                    <input type="text" id="cv-name" required placeholder="Ex: Jason Brody" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy">
-                                </div>
-                                <div>
-                                    <label for="cv-contact" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Téléphone / Contact *</label>
-                                    <input type="text" id="cv-contact" required placeholder="Ex: 555-4812 / jason#0001" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy">
-                                </div>
+                    <!-- Cartes d'information -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="atelier-card rounded-2xl p-6 bg-ivory flex items-start gap-5">
+                            <div class="w-12 h-12 rounded-xl bg-navy text-champagne flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-key"></i>
                             </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="cv-role" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Poste ou type de demande *</label>
-                                    <select id="cv-role" required class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy">
-                                        <option value="Agent Immobilier Junior">Agent Immobilier Junior</option>
-                                        <option value="Conseiller Luxe & Villas">Conseiller Luxe &amp; Villas</option>
-                                        <option value="Chargé de Communication">Chargé de Communication</option>
-                                        <option value="Secrétaire / Accueil">Secrétaire / Accueil</option>
-                                        <option value="Collaboration / Projet">Collaboration / Projet</option>
-                                        <option value="Partenariat / Autre demande">Partenariat / Autre demande</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="cv-availability" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Disponibilités *</label>
-                                    <input type="text" id="cv-availability" required placeholder="Ex: Soirs 19h-00h &amp; Week-end" class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy">
-                                </div>
-                            </div>
-
-                            <!-- Pièce jointe CV -->
-                            <div class="p-4 rounded-xl bg-white border border-dashed border-champagne/80">
-                                <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-2.5">
-                                    <i class="fa-solid fa-file-arrow-up text-champagne mr-1.5"></i> Curriculum Vitae (Fichier ou Lien Portfolio)
-                                </label>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <label for="cv-file" class="flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-ivory hover:bg-mist/70 border border-mist text-xs font-semibold text-navy transition-colors">
-                                        <i class="fa-solid fa-paperclip text-champagne"></i>
-                                        <span id="cv-file-label" class="truncate">Choisir un fichier (PDF/IMG)</span>
-                                        <input type="file" id="cv-file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" class="hidden" onchange="updateFileLabel(this)">
-                                    </label>
-                                    <input type="url" id="cv-link" aria-label="Lien vers le CV ou portfolio" placeholder="Ou lien Google Docs / portfolio..." class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-ivory border border-mist focus:border-champagne outline-none text-xs text-navy">
-                                </div>
-                            </div>
-
                             <div>
-                                <label for="cv-motivation" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">Motivations &amp; Expérience *</label>
-                                <textarea id="cv-motivation" rows="3" required placeholder="Présentez votre parcours, vos disponibilités et votre motivation..." class="w-full px-4 py-3 rounded-xl bg-white border border-mist focus:border-champagne outline-none text-sm text-navy"></textarea>
+                                <h4 class="font-display font-bold text-navy text-2xl">Renseignements &amp; Visites</h4>
+                                <p class="text-sm text-anthracite/75 mt-1 leading-relaxed">Posez vos questions sur une propriété ou demandez une visite privée, nous vous répondons sur Discord.</p>
                             </div>
-
-                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                                <button type="submit" onmouseenter="playSound('hover')" class="flex-1 min-h-[48px] py-3.5 px-6 rounded-xl bg-navy hover:bg-navyLight text-ivory font-bold text-xs sm:text-sm uppercase tracking-wider shadow transition-colors flex items-center justify-center gap-2.5">
-                                    <i class="fa-solid fa-paper-plane text-champagne"></i>
-                                    <span>Envoyer mon CV</span>
-                                </button>
-                                <button type="button" onclick="copyFormattedCVFromForm()" onmouseenter="playSound('hover')" class="min-h-[48px] py-3.5 px-5 rounded-xl bg-white hover:bg-mist/60 border border-mist text-navy font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-copy text-champagne"></i>
-                                    <span>Copier Ticket</span>
-                                </button>
+                        </div>
+                        <div class="atelier-card rounded-2xl p-6 bg-ivory flex items-start gap-5">
+                            <div class="w-12 h-12 rounded-xl bg-navy text-champagne flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-handshake"></i>
                             </div>
-                        </form>
+                            <div>
+                                <h4 class="font-display font-bold text-navy text-2xl">Partenariats &amp; Collaborations</h4>
+                                <p class="text-sm text-anthracite/75 mt-1 leading-relaxed">Un projet commun ou une proposition particulière&nbsp;? Contactez-nous, nous étudions chaque demande.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -631,7 +591,7 @@
                 <span class="text-ivory/50">&bull;</span>
                 <span>Maison Immobilière &amp; Propriétés d'Exception</span>
             </div>
-            <p class="font-mono text-[11px] text-ivory/55">Catalogue &amp; Candidatures Synchronisés</p>
+            <p class="font-mono text-[11px] text-ivory/55">Contact via Discord</p>
         </div>
     </footer>
 
@@ -731,7 +691,7 @@
         <div id="d8-lb-stage" onwheel="d8HandleWheel(event)" onpointerdown="d8StartPan(event)" onpointermove="d8MovePan(event)" onpointerup="d8EndPan(event)" onpointercancel="d8EndPan(event)" ondblclick="d8ToggleDoubleZoom(event)" class="relative flex-1 my-3 rounded-2xl bg-[#101B2B] border border-[#EAECEF]/15 overflow-hidden flex items-center justify-center touch-none cursor-grab active:cursor-grabbing">
             <div id="d8-lb-transform" class="relative inline-block will-change-transform" style="transform: translate(0px, 0px) scale(1); transform-origin: center center;">
                 <img id="d8-lb-img" src="" alt="" draggable="false" class="max-h-[70vh] max-w-[90vw] w-auto h-auto object-contain block rounded-lg shadow-2xl">
-                <div id="d8-lb-pins" class="hidden absolute inset-0 pointer-events-none"></div>
+                <div id="d8-lb-pins" class="hidden absolute inset-0"></div>
             </div>
         </div>
 
@@ -864,105 +824,11 @@
             }
         };
 
-        // --- 3. CATALOGUE INITIAL PRÉ-REMPLI ---
-        const DEFAULT_PROPERTIES = [
-            {
-                id: 'D8-101',
-                title: 'Manoir Eclipse Panorama',
-                district: 'Vinewood Hills',
-                status: 'EXCLUSIVITÉ',
-                price: 4850000,
-                rooms: 6,
-                garage: 10,
-                featured: true,
-                images: [
-                    'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80'
-                ],
-                description: 'Résidence d\'architecte offrant une vue panoramique, piscine extérieure, espace réception, prestations soignées et grand stationnement.'
-            },
-            {
-                id: 'D8-102',
-                title: 'Villa Moderne Canaux Vespucci',
-                district: 'Vespucci Canals',
-                status: 'NOUVEAU',
-                price: 1650000,
-                rooms: 4,
-                garage: 6,
-                images: [
-                    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80'
-                ],
-                description: 'Maison contemporaine à proximité des canaux avec larges ouvertures, terrasse aménagée et espace de stationnement pour plusieurs véhicules.'
-            },
-            {
-                id: 'D8-103',
-                title: 'Penthouse Del Perro Beach',
-                district: 'Del Perro',
-                status: 'NOUVEAU',
-                price: 1290000,
-                rooms: 3,
-                garage: 4,
-                images: [
-                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80'
-                ],
-                description: 'Appartement lumineux proche du front de mer offrant de beaux volumes, finitions contemporaines et accès parking sécurisé.'
-            },
-            {
-                id: 'D8-104',
-                title: 'Propriété Rockford Boulevard',
-                district: 'Rockford Hills',
-                status: 'VENDU',
-                price: 3200000,
-                rooms: 5,
-                garage: 8,
-                images: [
-                    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'
-                ],
-                description: 'Propriété de caractère avec cour intérieure, piscine, espaces de réception et stationnement spacieux.'
-            },
-            {
-                id: 'D8-105',
-                title: 'Pavillon Contemporain Mirror Park',
-                district: 'Mirror Park',
-                status: 'DISPONIBLE',
-                price: 780000,
-                rooms: 3,
-                garage: 4,
-                images: [
-                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80'
-                ],
-                description: 'Maison fonctionnelle et lumineuse avec jardin clos, pièce de vie conviviale et garage multi-places.'
-            },
-            {
-                id: 'D8-106',
-                title: 'Chalet Côtier Paleto Bay',
-                district: 'Paleto Bay',
-                status: 'DISPONIBLE',
-                price: 490000,
-                rooms: 2,
-                garage: 4,
-                images: [
-                    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80'
-                ],
-                description: 'Maison calme dans un cadre naturel, dotée d\'un terrain dégagé et d\'un espace extérieur pratique pour le stationnement.'
-            },
-            {
-                id: 'D8-107',
-                title: 'Ranch & Entrepôt Alamo Sea',
-                district: 'Sandy Shores',
-                status: 'NOUVEAU',
-                price: 550000,
-                rooms: 2,
-                garage: 8,
-                images: [
-                    'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80'
-                ],
-                description: 'Ensemble immobilier combinant habitation et vaste espace couvert idéal pour le rangement ou le stationnement.'
-            }
-        ];
+        // --- 3. CATALOGUE INITIAL (VIDE : aucune annonce) ---
+        const DEFAULT_PROPERTIES = [];
+
+        // >>> Colle ici ton lien Discord, ex. 'https://discord.gg/xxxxxxx' <<<
+        const DISCORD_URL = '';
 
         // --- 4. ÉTAT & CHARGEMENT ---
         const store = {
@@ -970,11 +836,9 @@
             set(k, v) { try { localStorage.setItem(k, v); } catch {} }
         };
         let properties = [];
-        let candidates = [];
         let settings = {
             githubRepo: '',
             githubToken: '',
-            discordWebhook: '',
             mapImage: 'carte-gta5.jpg',
             agencyContact: 'Direction Dynasty 8 Immo'
         };
@@ -982,7 +846,6 @@
         let activeModalProperty = null;
         let localMapData = null;
         let modalOpener = null;
-        let discordStatus = null;
 
         window.addEventListener('DOMContentLoaded', async () => {
             loadData();
@@ -1005,26 +868,37 @@
             renderDistrictPills();
             selectDistrict('Tous', false);
             setupScrollReveal();
+            setupContactLink();
             if (location.hash.startsWith('#bien-')) {
                 openPropertyModal(decodeURIComponent(location.hash.slice(6)));
             }
         });
 
+        function setupContactLink() {
+            const a = document.getElementById('discord-link');
+            if (!a) return;
+            if (DISCORD_URL) {
+                a.href = DISCORD_URL;
+            } else {
+                a.removeAttribute('target');
+                a.addEventListener('click', e => {
+                    e.preventDefault();
+                    showToast('Lien Discord bientôt disponible.', 'info');
+                });
+            }
+        }
+
         function loadData() {
-            const p = store.get('d8_v2_properties');
-            const c = store.get('d8_v2_candidates');
+            const p = store.get('d8_v3_properties');
             const s = store.get('d8_v2_settings');
             try { properties = p ? JSON.parse(p) : [...DEFAULT_PROPERTIES]; } catch { properties = [...DEFAULT_PROPERTIES]; }
             if (!Array.isArray(properties) || !properties.length) properties = [...DEFAULT_PROPERTIES];
-            try { candidates = c ? JSON.parse(c) : []; } catch { candidates = []; }
-            if (!Array.isArray(candidates)) candidates = [];
             try { if (s) settings = Object.assign(settings, JSON.parse(s)); } catch {}
             updateGlobalStats();
         }
 
         function saveData() {
-            store.set('d8_v2_properties', JSON.stringify(properties));
-            store.set('d8_v2_candidates', JSON.stringify(candidates));
+            store.set('d8_v3_properties', JSON.stringify(properties));
             store.set('d8_v2_settings', JSON.stringify(settings));
             updateGlobalStats();
         }
@@ -1036,9 +910,16 @@
             const exclEl = document.getElementById('hero-stat-exclusive');
             if (availEl) availEl.textContent = availableCount;
             if (exclEl) exclEl.textContent = exclusiveCount;
+            const empty = properties.length === 0;
+            document.getElementById('hero-stat-available-wrap')?.classList.toggle('hidden', empty);
+            document.getElementById('hero-stat-exclusive-wrap')?.classList.toggle('hidden', empty);
+            const sec = document.getElementById('hero-stat-sectors-wrap');
+            if (sec) {
+                sec.classList.toggle('border-l', !empty);
+                sec.classList.toggle('pl-6', !empty);
+            }
+            document.getElementById('hero-search-bar')?.classList.toggle('hidden', empty);
             renderHeroFeatured();
-            const ap = document.getElementById('admin-prop-count'); if (ap) ap.textContent = properties.length;
-            const ac = document.getElementById('admin-cv-count'); if (ac) ac.textContent = candidates.length;
         }
 
         function formatUSD(val) {
@@ -1080,7 +961,7 @@
             const avgPrice = zoneProps.length > 0
                 ? Math.round(zoneProps.reduce((sum, item) => sum + (Number(item.price) || 0), 0) / zoneProps.length)
                 : 0;
-            document.getElementById('district-stat-avg').textContent = formatUSD(avgPrice);
+            document.getElementById('district-stat-avg').textContent = zoneProps.length ? formatUSD(avgPrice) : '—';
 
             filterProperties();
         }
@@ -1114,7 +995,7 @@
                 const c = p.status === 'VENDU' ? '#DC2626' : p.status === 'EXCLUSIVITÉ' ? '#C6A66B' : '#059669';
                 const t = escapeHTML(`${p.title} — ${priceLabel(p)}`);
                 const safeId = escapeHTML(p.id);
-                return `<button type="button" onclick="openPropertyModal('${safeId}')" onmouseenter="playSound('hover')" title="${t}" aria-label="${t}" class="group absolute w-11 h-11 -ml-[22px] -mt-[22px] flex items-center justify-center" style="left:${p.x}%;top:${p.y}%"><span class="relative pin-halo block w-5 h-5 rounded-full border-2 border-navy transition-transform group-hover:scale-125 group-focus-visible:scale-125" style="background:${c};color:${c};box-shadow:0 0 0 3px rgba(248,247,244,0.9)"></span></button>`;
+                return `<button type="button" onclick="openPropertyModal('${safeId}')" onmouseenter="playSound('hover')" title="${t}" aria-label="${t}" class="pointer-events-auto group absolute w-11 h-11 -ml-[22px] -mt-[22px] flex items-center justify-center" style="left:${p.x}%;top:${p.y}%"><span class="relative pin-halo block w-5 h-5 rounded-full border-2 border-navy transition-transform group-hover:scale-125 group-focus-visible:scale-125" style="background:${c};color:${c};box-shadow:0 0 0 3px rgba(248,247,244,0.9)"></span></button>`;
             }).join('');
         }
 
@@ -1197,6 +1078,18 @@
             renderMapPins(list);
             const grid = document.getElementById('properties-grid');
             const noResults = document.getElementById('no-results');
+            const emptyCatalogue = document.getElementById('catalogue-empty');
+            const filtersBar = document.getElementById('catalogue-filters');
+            const hasNothing = properties.length === 0;
+
+            if (emptyCatalogue) emptyCatalogue.classList.toggle('hidden', !hasNothing);
+            if (filtersBar) filtersBar.classList.toggle('hidden', hasNothing);
+
+            if (hasNothing) {
+                grid.innerHTML = '';
+                noResults.classList.add('hidden');
+                return;
+            }
 
             if (list.length === 0) {
                 grid.innerHTML = '';
@@ -1302,6 +1195,7 @@
 
             modalOpener = document.activeElement;
             document.getElementById('property-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
             document.querySelector('#property-modal button[aria-label="Fermer la fiche"]')?.focus();
         }
 
@@ -1322,6 +1216,7 @@
             try { history.replaceState(null, '', location.pathname + location.search); } catch {}
             playSound('click');
             document.getElementById('property-modal').classList.add('hidden');
+            document.body.style.overflow = '';
             activeModalProperty = null;
             if (modalOpener && modalOpener.focus) modalOpener.focus();
             modalOpener = null;
@@ -1339,100 +1234,6 @@
                         `• Contact Agence : ${settings.agencyContact}`;
 
             copyText(msg, 'Fiche de visite copiée dans le presse-papiers.');
-        }
-
-        // --- 8. RECRUTEMENT & CV ---
-        function updateFileLabel(input) {
-            const label = document.getElementById('cv-file-label');
-            if (input.files && input.files[0]) {
-                label.textContent = input.files[0].name;
-                label.classList.add('text-navy');
-            }
-        }
-
-        async function handleCVSubmit(e) {
-            e.preventDefault();
-            const fileInput = document.getElementById('cv-file');
-            const linkVal = document.getElementById('cv-link').value.trim();
-            let attachment = 'Aucun fichier joint';
-            if (fileInput.files && fileInput.files[0]) attachment = `Fichier: ${fileInput.files[0].name}`;
-            if (linkVal) attachment = (fileInput.files && fileInput.files[0]) ? `${attachment} | Lien: ${linkVal}` : `Lien: ${linkVal}`;
-
-            const newCV = {
-                id: 'CV-' + Math.floor(100 + Math.random() * 900),
-                name: document.getElementById('cv-name').value.trim(),
-                contact: document.getElementById('cv-contact').value.trim(),
-                role: document.getElementById('cv-role').value,
-                availability: document.getElementById('cv-availability').value.trim(),
-                cvAttachment: attachment,
-                motivation: document.getElementById('cv-motivation').value.trim(),
-                status: 'En attente',
-                date: new Date().toLocaleDateString('fr-FR')
-            };
-
-            if (settings.discordWebhook) {
-                const f = fileInput.files && fileInput.files[0];
-                if (f && f.size > 8 * 1024 * 1024) {
-                    showToast('Fichier trop lourd (8 Mo max).', 'error');
-                    return;
-                }
-                if (!(await sendCVToDiscord(newCV, f, linkVal))) {
-                    const why = {
-                        404: 'webhook introuvable ou supprimé',
-                        401: 'webhook invalide',
-                        413: 'fichier trop lourd',
-                        429: 'trop de demandes, réessayez dans une minute',
-                        'réseau': 'connexion bloquée ou lien webhook incorrect'
-                    }[discordStatus] || 'erreur d\'envoi';
-                    showToast(`Envoi impossible (${discordStatus} : ${why}). Utilisez « Copier Ticket » pour transmettre votre dossier.`, 'error');
-                    return;
-                }
-            }
-
-            candidates.unshift(newCV);
-            saveData();
-            e.target.reset();
-            document.getElementById('cv-file-label').textContent = 'Choisir un fichier (PDF/IMG)';
-            playSound('success');
-            showToast(settings.discordWebhook ? 'Candidature envoyée à la direction !' : 'Dossier enregistré. Pensez à copier le ticket pour le transmettre.', 'success');
-        }
-
-        async function sendCVToDiscord(cv, file, link) {
-            const btn = document.querySelector('#cv-form button[type="submit"]');
-            if (btn) btn.disabled = true;
-            try {
-                const clip = (t, n) => String(t).slice(0, n);
-                const content = `CANDIDATURE DYNASTY 8 IMMO\nNom : ${clip(cv.name, 100)}\nContact : ${clip(cv.contact, 100)}\nPoste / Demande : ${cv.role}\nDisponibilités : ${clip(cv.availability, 150)}\nCV : ${link ? clip(link, 300) : (file ? 'Fichier joint' : 'Aucun')}\nMotivations :\n${clip(cv.motivation, 1000)}`;
-                const fd = new FormData();
-                fd.append('payload_json', JSON.stringify({ content, allowed_mentions: { parse: [] } }));
-                if (file) fd.append('files[0]', file, file.name);
-                const r = await fetch(settings.discordWebhook, { method: 'POST', body: fd });
-                discordStatus = r.status;
-                return r.ok;
-            } catch {
-                discordStatus = 'réseau';
-                return false;
-            } finally {
-                if (btn) btn.disabled = false;
-            }
-        }
-
-        function copyFormattedCVFromForm() {
-            const name = document.getElementById('cv-name').value.trim() || '[Non renseigné]';
-            const contact = document.getElementById('cv-contact').value.trim() || '[Non renseigné]';
-            const role = document.getElementById('cv-role').value;
-            const avail = document.getElementById('cv-availability').value.trim() || '[Non renseigné]';
-            const link = document.getElementById('cv-link').value.trim();
-            const motiv = document.getElementById('cv-motivation').value.trim() || '[Non renseigné]';
-
-            const ticket = `CANDIDATURE DYNASTY 8 IMMO\n` +
-                           `• Nom : ${name}\n` +
-                           `• Contact : ${contact}\n` +
-                           `• Poste / Demande : ${role}\n` +
-                           `• Disponibilités : ${avail}\n` +
-                           `• CV : ${link || 'Joint en entretien'}\n` +
-                           `• Motivations :\n${motiv}`;
-            copyText(ticket, 'Ticket de candidature copié dans le presse-papiers.');
         }
 
         // --- 9. NAVIGATION & UTILITAIRES ---
@@ -1475,7 +1276,15 @@
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        function copyText(text, toastMsg) {
+        async function copyText(text, toastMsg) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    playSound('success');
+                    showToast(toastMsg, 'success');
+                    return;
+                }
+            } catch {}
             const ta = document.createElement('textarea');
             ta.value = text;
             ta.style.position = 'fixed';
@@ -1672,7 +1481,7 @@
             }
             if (pinsEl) {
                 if (current.pinsHtml) {
-                    pinsEl.innerHTML = current.pinsHtml;
+                    pinsEl.innerHTML = current.pinsHtml.replace(/onclick="openPropertyModal\(/g, 'onclick="closeD8Lightbox(); openPropertyModal(');
                     pinsEl.classList.remove('hidden');
                 } else {
                     pinsEl.innerHTML = '';
@@ -1690,12 +1499,14 @@
             const modal = document.getElementById('d8-lightbox-modal');
             if (!modal) return;
             modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
             d8SelectLightboxItem(Math.min(Math.max(0, startIndex), list.length - 1));
         };
 
         window.closeD8Lightbox = function () {
             const modal = document.getElementById('d8-lightbox-modal');
             if (modal) modal.classList.add('hidden');
+            if (document.getElementById('property-modal')?.classList.contains('hidden')) document.body.style.overflow = '';
             d8ResetZoom();
         };
 
@@ -1717,32 +1528,13 @@
                 return;
             }
 
-            const previewImg = e.target.closest('#prop-images-preview img');
-            if (previewImg && previewImg.src) {
-                const container = document.getElementById('prop-images-preview');
-                const allImgs = container ? [...container.querySelectorAll('img')].filter(img => img.src) : [previewImg];
-                const startIndex = Math.max(0, allImgs.indexOf(previewImg));
-                openD8Lightbox(
-                    allImgs.map((img, i) => ({ src: img.src, label: `Aperçu photo (${i + 1}/${allImgs.length})` })),
-                    startIndex
-                );
-                return;
-            }
-
-            const adminListImg = e.target.closest('#admin-properties-list img');
-            if (adminListImg && adminListImg.src) {
-                openD8Lightbox([{ src: adminListImg.src, label: adminListImg.alt || 'Visuel du bien' }], 0);
-                return;
-            }
-
-            const mapImg = e.target.closest('#map-img, #pick-img');
+            const mapImg = e.target.closest('#map-img');
             if (mapImg && mapImg.src && !mapImg.classList.contains('hidden')) {
-                const isPick = mapImg.id === 'pick-img';
-                const pinsSource = isPick ? document.getElementById('pick-dot') : document.getElementById('map-pins');
-                const pinsHtml = pinsSource ? pinsSource.outerHTML : '';
+                const pinsSource = document.getElementById('map-pins');
+                const pinsHtml = pinsSource ? pinsSource.innerHTML : '';
                 openD8Lightbox([{
                     src: mapImg.src,
-                    label: isPick ? 'Mini-Carte — Repère de placement' : 'Carte Interactive — Vue détaillée',
+                    label: 'Carte Interactive — Vue détaillée',
                     pinsHtml
                 }], 0);
             }
@@ -1756,15 +1548,9 @@
             function apply() {
                 const img = box.querySelector('img');
                 const pins = box.querySelector('#map-pins');
-                const stage = box.querySelector('#pick-stage');
                 const t = `translate(${ox}px, ${oy}px) scale(${scale})`;
-                if (stage) {
-                    stage.style.transformOrigin = 'center center';
-                    stage.style.transform = t;
-                } else {
-                    if (img) { img.style.transformOrigin = 'center center'; img.style.transform = t; }
-                    if (pins) { pins.style.transformOrigin = 'center center'; pins.style.transform = t; }
-                }
+                if (img) { img.style.transformOrigin = 'center center'; img.style.transform = t; }
+                if (pins) { pins.style.transformOrigin = 'center center'; pins.style.transform = t; }
             }
 
             box.addEventListener('wheel', (e) => {
@@ -1800,7 +1586,6 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             attachInlineZoom('map-box');
-            attachInlineZoom('pick-box');
         });
     })();
     </script>
